@@ -1,0 +1,4345 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --novashop-shell-max: 1720px;
+  --novashop-shell-max-wide: 1840px;
+  --novashop-shell-pad: clamp(18px, 4vw, 72px);
+  --novashop-shell-pad-wide: clamp(18px, 5vw, 96px);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #000000;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.admin-bar {
+  min-height: calc(100vh - 32px);
+}
+
+@media (max-width: 782px) {
+  body.admin-bar {
+    min-height: calc(100vh - 46px);
+  }
+}
+
+.home-main {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background-color: #e8e4de;
+}
+
+.site-header,
+.site-footer,
+.home-main,
+.novashop-category-page,
+.novashop-about-page,
+.novashop-contact-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.home-homepage-layout {
+  padding-top: 56px;
+  padding-bottom: 132px;
+}
+
+.novashop-home-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 440px));
+  justify-content: center;
+  gap: clamp(32px, 8vw, 180px);
+  width: min(100%, var(--novashop-shell-max));
+  padding: 0 var(--novashop-shell-pad);
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 64px;
+  margin-bottom: 28px;
+  align-items: start;
+}
+
+.novashop-home-secondary-grid > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.novashop-home-carousel-section {
+  width: 100%;
+}
+
+.novashop-home-carousel__title {
+  margin: 0 0 14px;
+  padding-left: 88px;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111;
+  text-transform: uppercase;
+}
+
+.home-featured-section .featured-slider-block {
+  margin-bottom: 44px;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel__title {
+  margin-bottom: 18px;
+  padding-left: 0;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel__viewport {
+  min-width: 0;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel__arrow {
+  width: 52px;
+  height: 52px;
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel__arrow::before {
+  width: 22px;
+  height: 22px;
+  border-right-width: 6px;
+  border-bottom-width: 6px;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel__arrow--left {
+  left: -44px;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel__arrow--right {
+  right: -44px;
+}
+
+.novashop-home-carousel {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  gap: 16px;
+  align-items: center;
+}
+
+.novashop-home-carousel:not(.has-slider) .novashop-home-carousel__viewport {
+  grid-column: 2;
+  overflow: visible;
+}
+
+.novashop-home-carousel:not(.has-slider) .novashop-home-carousel__track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  transform: none !important;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel:not(.has-slider) .novashop-home-carousel__track {
+  grid-template-columns: 1fr;
+}
+
+.novashop-home-carousel__viewport {
+  overflow: hidden;
+}
+
+.novashop-home-carousel__track {
+  --home-carousel-gap: 22px;
+  display: flex;
+  gap: var(--home-carousel-gap);
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+.novashop-home-card {
+  flex: 0 0 calc((100% - (var(--home-carousel-gap) * 2)) / 3);
+  overflow: hidden;
+  border: 3px solid #2b2b2b;
+  background: #1d1d1d;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.12);
+}
+
+.novashop-home-carousel-section--compact .novashop-home-card {
+  flex-basis: 100%;
+}
+
+.novashop-home-card__image-wrap {
+  height: clamp(230px, 24vw, 360px);
+  background: #d8d2ca;
+  overflow: hidden;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-card__image-wrap {
+  height: clamp(220px, 22vw, 320px);
+}
+
+.novashop-home-card__image,
+.novashop-home-card__image--placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.novashop-home-card__image {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.novashop-home-card__image--placeholder {
+  background: linear-gradient(135deg, #d8d2ca 0%, #efe7dc 100%);
+}
+
+.novashop-home-card__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 16px 12px;
+}
+
+.novashop-home-card__name {
+  margin: 0;
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.novashop-home-card__pricing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.novashop-home-card__discount {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 48px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, #9be76d 0%, #6ecf4e 100%);
+  color: #10210d;
+  border-radius: 4px;
+  box-shadow: 0 8px 14px rgba(76, 145, 52, 0.18);
+}
+
+.novashop-home-card__discount-off {
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  margin-bottom: 3px;
+}
+
+.novashop-home-card__discount-value {
+  font-size: 22px;
+  line-height: 0.9;
+  font-weight: 800;
+}
+
+.novashop-home-card__prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.novashop-home-card__final-price {
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}
+
+.novashop-home-card__original-price {
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.52);
+  text-decoration: line-through;
+}
+
+.novashop-home-carousel__arrow {
+  width: 72px;
+  height: 72px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.novashop-home-carousel__arrow::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border-right: 7px solid #111;
+  border-bottom: 7px solid #111;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.novashop-home-carousel__arrow--left::before {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.novashop-home-carousel__arrow--right::before {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.novashop-home-carousel__arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.novashop-home-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.novashop-home-carousel-section--compact .novashop-home-carousel__dots {
+  margin-top: 14px;
+}
+
+.novashop-home-carousel__dot {
+  width: 30px;
+  height: 12px;
+  border-radius: 999px;
+  background: #111;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.novashop-home-carousel__dot--active {
+  opacity: 1;
+}
+
+header {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 24px 40px;
+}
+
+header h2 {
+  font-size: 28px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+main h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+main p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+footer {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 24px 40px;
+}
+
+.site-header {
+  background-color: #000000;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.site-header__container {
+  width: min(100%, var(--novashop-shell-max));
+  margin: 0 auto;
+  min-height: 78px;
+  padding: 0 var(--novashop-shell-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 0;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 65;
+}
+
+.site-header__logo {
+  display: block;
+  width: 196px;
+  max-width: 100%;
+  height: auto;
+}
+
+.site-header__menu-toggle,
+.site-header__submenu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.site-header__menu-toggle {
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  margin-left: auto;
+  position: relative;
+  z-index: 65;
+}
+
+.site-header__menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 999px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.site-header__menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.site-header__menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.site-header__menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 38px;
+}
+
+.site-header__nav a {
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.site-header__nav a:hover,
+.site-header__nav a.is-active {
+  opacity: 0.8;
+}
+
+.site-header__dropdown-trigger.is-active {
+  color: #f1ddc2;
+  opacity: 1;
+}
+
+.site-header__dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.site-header__dropdown-row {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 16px;
+}
+
+.site-header__dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-header__dropdown-trigger::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transform-origin: center;
+}
+
+.site-header__submenu-toggle {
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.site-header__submenu-toggle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+
+.site-header__dropdown.is-open .site-header__submenu-toggle::before {
+  transform: rotate(-135deg);
+}
+
+.site-header__dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  min-width: 150px;
+  padding: 10px 0;
+  background: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 50;
+}
+
+.site-header__dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #070707;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.site-header__dropdown-menu a {
+  display: block;
+  padding: 10px 18px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.site-header__dropdown-menu a:hover,
+.site-header__dropdown-menu a.is-active {
+  color: #f1ddc2;
+  background: rgba(241, 221, 194, 0.08);
+  opacity: 1;
+}
+
+.site-header__dropdown:hover .site-header__dropdown-menu,
+.site-header__dropdown:focus-within .site-header__dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.site-footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 22px 0 18px;
+  position: static;
+  z-index: auto;
+  flex-shrink: 0;
+  clear: both;
+}
+
+.site-footer__container {
+  width: min(100%, var(--novashop-shell-max));
+  margin: 0 auto;
+  padding: 0 var(--novashop-shell-pad);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.site-footer__brand-inner {
+  width: 100%;
+  max-width: 220px;
+  text-align: center;
+}
+
+.site-footer__logo {
+  width: 150px;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.site-footer__copyright {
+  font-size: 9px;
+  line-height: 1.35;
+  color: #bdbdbd;
+  max-width: 220px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.site-footer__socials {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-footer__socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.site-footer__social-icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.site-footer__column h4 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.site-footer__column li {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #d0d0d0;
+  margin-bottom: 2px;
+}
+
+.site-footer__column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer__column li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #d9d9d9;
+  margin-bottom: 2px;
+}
+
+.site-footer__column a {
+  color: #d9d9d9;
+  text-decoration: none;
+}
+
+.home-section {
+  width: 100%;
+}
+
+.home-section__inner {
+  width: min(100%, var(--novashop-shell-max));
+  margin: 0 auto;
+  padding: 0 var(--novashop-shell-pad);
+}
+
+@media (max-width: 980px) {
+  .novashop-home-secondary-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .novashop-home-carousel__title {
+    padding-left: 66px;
+  }
+
+  .novashop-home-carousel {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    gap: 10px;
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-carousel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-carousel__title {
+    padding-left: 0;
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-carousel__arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-carousel__arrow::before {
+    width: 18px;
+    height: 18px;
+    border-right-width: 5px;
+    border-bottom-width: 5px;
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-carousel__arrow--left {
+    left: -40px;
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-carousel__arrow--right {
+    right: -40px;
+  }
+
+  .novashop-home-carousel:not(.has-slider) .novashop-home-carousel__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-carousel:not(.has-slider) .novashop-home-carousel__track {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-home-card {
+    flex-basis: calc((100% - var(--home-carousel-gap)) / 2);
+  }
+
+  .novashop-home-carousel-section--compact .novashop-home-card {
+    flex-basis: 100%;
+  }
+
+  .novashop-home-carousel__arrow {
+    width: 56px;
+    height: 56px;
+  }
+
+  .novashop-home-carousel__arrow::before {
+    width: 24px;
+    height: 24px;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .home-homepage-layout {
+    padding-top: 38px;
+    padding-bottom: 108px;
+  }
+
+  .novashop-home-secondary-grid {
+    margin-top: 42px;
+    margin-bottom: 24px;
+    gap: 26px;
+  }
+
+  .home-section__inner {
+    padding: 0 14px;
+  }
+
+  .novashop-home-carousel,
+  .novashop-home-carousel.has-slider {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-home-carousel:not(.has-slider) .novashop-home-carousel__track {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-home-card {
+    flex-basis: 100%;
+  }
+
+  .novashop-home-card__image-wrap,
+  .novashop-home-carousel-section--compact .novashop-home-card__image-wrap {
+    height: 250px;
+  }
+
+  .novashop-home-card__content {
+    padding: 12px 14px 11px;
+  }
+
+  .novashop-home-card__name {
+    font-size: 18px;
+  }
+
+  .novashop-home-card__final-price {
+    font-size: 17px;
+  }
+
+  .novashop-home-carousel__arrow {
+    display: none;
+  }
+
+  .novashop-home-carousel__title {
+    padding-left: 0;
+    margin-bottom: 12px;
+  }
+
+}
+
+/* =========================================
+   CATÁLOGO FRONTEND
+========================================= */
+
+/* =========================================
+   PÁGINA HOMBRE - DESTACADOS
+========================================= */
+.novashop-category-page {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #e8e4de;
+  min-height: 100vh;
+  padding: 28px 0 140px;
+}
+
+.novashop-category-featured-section .featured-page-title {
+  margin-bottom: 20px;
+  font-size: clamp(32px, 3.6vw, 50px);
+  letter-spacing: 0.06em;
+}
+
+.novashop-category-featured-section .featured-slider-block {
+  max-width: 100%;
+}
+
+.novashop-category-featured-section .featured-section-inner {
+  width: min(100%, var(--novashop-shell-max-wide));
+  max-width: var(--novashop-shell-max-wide);
+  padding-left: var(--novashop-shell-pad-wide);
+  padding-right: var(--novashop-shell-pad-wide);
+}
+
+.novashop-category-featured-section .featured-slider-card {
+  grid-template-columns: 1.95fr 0.85fr;
+  min-height: clamp(340px, 46vh, 470px);
+}
+
+.novashop-category-featured-section .featured-slider-main img {
+  object-position: center center;
+}
+
+.novashop-new-arrivals-section {
+  margin-top: 42px;
+  margin-bottom: 96px;
+  position: relative;
+  z-index: 1;
+}
+
+.novashop-new-arrivals-block {
+  width: 100%;
+}
+
+.novashop-new-arrivals-block.has-slider {
+  --new-arrivals-arrow-space: 88px;
+}
+
+.novashop-new-arrivals-label {
+  margin: 0 0 18px;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111;
+}
+
+.novashop-new-arrivals-block.has-slider .novashop-new-arrivals-label {
+  padding-left: var(--new-arrivals-arrow-space);
+}
+
+.novashop-new-arrivals-slider {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  gap: 16px;
+  align-items: center;
+}
+
+.novashop-new-arrivals-slider:not(.has-slider) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.novashop-new-arrivals-slider:not(.has-slider) .novashop-new-arrivals-viewport {
+  overflow: visible;
+}
+
+.novashop-new-arrivals-slider:not(.has-slider) .novashop-new-arrivals-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  transform: none !important;
+}
+
+.novashop-new-arrivals-slider:not(.has-slider) .novashop-new-arrival-card {
+  flex: initial;
+}
+
+.novashop-new-arrivals-viewport {
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-top: 8px;
+  margin-top: -8px;
+  padding-bottom: 12px;
+  margin-bottom: -12px;
+}
+
+.novashop-new-arrivals-track {
+  --new-arrivals-gap: 22px;
+  display: flex;
+  gap: var(--new-arrivals-gap);
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+.novashop-new-arrival-card {
+  flex: 0 0 calc((100% - (var(--new-arrivals-gap) * 2)) / 3);
+  box-sizing: border-box;
+  padding: 3px;
+  overflow: hidden;
+  background: #2b2b2b;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.12);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.novashop-new-arrival-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 36px rgba(0, 0, 0, 0.18);
+}
+
+.novashop-new-arrival-image-wrap {
+  height: clamp(220px, 24vw, 320px);
+  background: #d8d2ca;
+  overflow: hidden;
+}
+
+.novashop-new-arrival-image,
+.novashop-new-arrival-image--placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.novashop-new-arrival-image {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.novashop-new-arrival-card:hover .novashop-new-arrival-image {
+  transform: none;
+}
+
+.novashop-new-arrival-image--placeholder {
+  background: linear-gradient(135deg, #d8d2ca 0%, #efe7dc 100%);
+}
+
+.novashop-new-arrival-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+  padding: 14px 20px 18px;
+  background: #1d1d1d;
+  min-height: 88px;
+}
+
+.novashop-new-arrival-name {
+  margin: 0;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: #fff;
+}
+
+.novashop-new-arrival-pricing {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-left: 0;
+}
+
+.novashop-new-arrival-discount {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  min-height: 44px;
+  padding: 5px 8px 5px;
+  background: linear-gradient(180deg, #9be76d 0%, #6ecf4e 100%);
+  color: #10210d;
+  border-radius: 4px;
+  box-shadow: 0 8px 14px rgba(76, 145, 52, 0.18);
+}
+
+.novashop-new-arrival-discount-off {
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  margin-bottom: 3px;
+}
+
+.novashop-new-arrival-discount-value {
+  font-size: 18px;
+  line-height: 0.9;
+  font-weight: 800;
+}
+
+.novashop-new-arrival-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.novashop-new-arrival-final-price {
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.novashop-new-arrival-original-price {
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.52);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.novashop-new-arrivals-arrow {
+  width: 72px;
+  height: 72px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.novashop-new-arrivals-arrow::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border-right: 7px solid #111;
+  border-bottom: 7px solid #111;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.novashop-new-arrivals-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.novashop-new-arrivals-arrow--left::before {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.novashop-new-arrivals-arrow--right::before {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.novashop-new-arrivals-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.novashop-new-arrivals-dot {
+  width: 30px;
+  height: 12px;
+  border-radius: 999px;
+  background: #111;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.novashop-new-arrivals-dot--active {
+  opacity: 1;
+}
+
+@media (max-width: 1200px) {
+  .novashop-new-arrivals-block.has-slider {
+    --new-arrivals-arrow-space: 66px;
+  }
+
+  .novashop-new-arrivals-slider {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    gap: 10px;
+  }
+
+  .novashop-new-arrival-card {
+    flex-basis: calc((100% - var(--new-arrivals-gap)) / 2);
+  }
+
+  .novashop-new-arrivals-slider:not(.has-slider) .novashop-new-arrivals-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .novashop-new-arrivals-arrow {
+    width: 56px;
+    height: 56px;
+  }
+
+  .novashop-new-arrivals-arrow::before {
+    width: 24px;
+    height: 24px;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+  }
+
+  .novashop-new-arrival-name {
+    font-size: 20px;
+  }
+
+}
+
+@media (max-width: 767px) {
+  .novashop-new-arrivals-section {
+    margin-top: 34px;
+  }
+
+  .novashop-new-arrivals-block.has-slider .novashop-new-arrivals-label {
+    padding-left: 0;
+  }
+
+  .novashop-new-arrivals-label {
+    font-size: 18px;
+  }
+
+  .novashop-new-arrivals-slider,
+  .novashop-new-arrivals-slider.has-slider {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-new-arrivals-slider:not(.has-slider) .novashop-new-arrivals-track {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-new-arrival-card {
+    flex-basis: 100%;
+  }
+
+  .novashop-new-arrival-content {
+    padding: 12px;
+  }
+
+  .novashop-new-arrival-name {
+    font-size: 18px;
+  }
+
+  .novashop-new-arrivals-arrow {
+    display: none;
+  }
+
+}
+
+/* ===================================
+   GENERIC FEATURED SLIDER STYLES
+   Reutilizable para home, hombre, mujer, etc
+   =================================== */
+
+.featured-slider-block {
+  position: relative;
+}
+
+.featured-section-inner {
+  width: min(100%, var(--novashop-shell-max));
+  margin: 0 auto;
+  padding: 0 var(--novashop-shell-pad);
+  min-width: 0;
+}
+
+.featured-page-title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: clamp(38px, 4.2vw, 60px);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111;
+}
+
+.featured-slider-label {
+  margin: 0 0 14px;
+  padding-left: 72px;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111;
+}
+
+.home-featured-section .featured-slider-label {
+  margin-top: 26px;
+  padding-left: 72px;
+}
+
+.novashop-featured-slider-wrapper {
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: stretch;
+  gap: 0;
+}
+
+.featured-slider-arrow {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  justify-self: center;
+  align-self: center;
+}
+
+.featured-slider-arrow::before {
+  content: "";
+  width: 34px;
+  height: 34px;
+  border-right: 7px solid #000000;
+  border-bottom: 7px solid #000000;
+  display: block;
+}
+
+.featured-slider-arrow--left::before {
+  transform: rotate(135deg);
+}
+
+.featured-slider-arrow--right::before {
+  transform: rotate(-45deg);
+}
+
+.featured-slider-arrow:hover {
+  opacity: 0.75;
+}
+
+.novashop-featured-slider-wrapper:not(.has-slider) .featured-slider-track {
+  grid-column: 2;
+}
+
+.featured-slider-track {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+}
+
+.novashop-featured-slider-wrapper:not(.has-slider) .featured-slider-card {
+  grid-area: auto;
+  width: 100%;
+}
+
+.featured-slider-card {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1.75fr 0.88fr;
+  gap: 0;
+  background-color: #1d1d1d;
+  border: 4px solid #2b2b2b;
+  overflow: hidden;
+  min-height: clamp(390px, 50vh, 530px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(18px) scale(0.985);
+  transition: opacity 0.45s ease, transform 0.55s ease, visibility 0s linear 0.55s;
+}
+
+.featured-slider-card.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+  z-index: 1;
+  transition-delay: 0s;
+}
+
+.featured-slider-main {
+  background: #d8d2ca;
+}
+
+.featured-slider-main img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.featured-slider-side {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 18px;
+  background: #1a1a1a;
+}
+
+.featured-slider-name {
+  margin: 0 0 18px;
+  min-height: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(28px, 2.3vw, 40px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.featured-slider-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+
+.featured-slider-gallery img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  object-fit: cover;
+  border: 4px solid #f2e8d9;
+}
+
+.featured-slider-pricing {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 18px;
+}
+
+.featured-slider-discount {
+  min-width: 74px;
+  min-height: 64px;
+  padding: 9px 12px 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #9be76d 0%, #6ecf4e 100%);
+  color: #10210d;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 10px 18px rgba(76, 145, 52, 0.22);
+  flex-shrink: 0;
+}
+
+.featured-slider-discount-off {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+.featured-slider-discount-value {
+  font-size: 30px;
+  font-weight: 800;
+  color: #10210d;
+  line-height: 0.9;
+}
+
+.featured-slider-price-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  position: relative;
+  padding-left: 126px;
+}
+
+.featured-slider-price-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: flex-end;
+}
+
+.featured-slider-price-meta .featured-slider-discount {
+  order: -1;
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  margin-right: 0;
+}
+
+.featured-slider-original-price {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.46);
+  text-decoration: line-through;
+}
+
+.featured-slider-final-price {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  color: #fff;
+}
+
+.featured-slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.featured-slider-dot {
+  width: 30px;
+  height: 12px;
+  border-radius: 999px;
+  background: #111;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.featured-slider-dot--active {
+  opacity: 1;
+}
+
+@media (max-width: 1200px) {
+  .featured-slider-card {
+    grid-template-columns: 1.5fr 0.82fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .novashop-featured-slider-wrapper {
+    grid-template-columns: 56px 1fr 56px;
+    gap: 10px;
+  }
+
+  .novashop-category-featured-section .featured-section-inner {
+    padding-left: 72px;
+    padding-right: 72px;
+  }
+
+  .novashop-category-featured-section .featured-slider-card {
+    grid-template-columns: 1.55fr 0.75fr;
+  }
+
+  .featured-slider-label {
+    padding-left: 66px;
+  }
+
+  .home-featured-section .featured-slider-label {
+    margin-top: 22px;
+    padding-left: 66px;
+  }
+
+  .featured-slider-arrow {
+    width: 56px;
+  }
+
+  .featured-slider-arrow::before {
+    width: 26px;
+    height: 26px;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+  }
+
+  .featured-slider-card {
+    grid-template-columns: 1.35fr 0.72fr;
+  }
+
+  .featured-slider-name {
+    min-height: 2.4em;
+    font-size: 28px;
+  }
+
+  .featured-slider-final-price {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-header__container,
+  .site-footer__container,
+  .featured-section-inner,
+  .novashop-category-featured-section .featured-section-inner,
+  .novashop-about-shell,
+  .novashop-contact-shell {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .featured-section-inner {
+    padding: 0 16px;
+  }
+
+  .novashop-category-featured-section .featured-section-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .featured-page-title {
+    font-size: 34px;
+    margin-bottom: 16px;
+  }
+
+  .novashop-featured-slider-wrapper,
+  .novashop-featured-slider-wrapper.has-slider {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .featured-slider-arrow {
+    display: none;
+  }
+
+  .featured-slider-card,
+  .novashop-category-featured-section .featured-slider-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .featured-slider-main {
+    aspect-ratio: 0.9 / 1.02;
+  }
+
+  .featured-slider-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .featured-slider-gallery {
+    display: none;
+  }
+
+  .featured-slider-label {
+    font-size: 18px;
+    padding-left: 0;
+  }
+
+  .home-featured-section .featured-slider-label {
+    margin-top: 14px;
+    padding-left: 0;
+  }
+
+  .featured-slider-side {
+    padding: 16px;
+  }
+
+  .featured-slider-name {
+    min-height: auto;
+    margin: 0;
+    width: 100%;
+    font-size: clamp(18px, 4.6vw, 24px);
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.08;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .featured-slider-discount {
+    width: 60px;
+    height: 60px;
+  }
+
+  .featured-slider-discount-off {
+    font-size: 9px;
+  }
+
+  .featured-slider-discount-value {
+    font-size: 16px;
+  }
+
+  .featured-slider-price-box {
+    width: auto;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .featured-slider-price-meta {
+    width: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .featured-slider-price-meta .featured-slider-discount {
+    position: static;
+    order: 0;
+  }
+
+  .featured-slider-pricing {
+    padding-top: 0;
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+
+  .featured-slider-final-price {
+    font-size: 28px;
+  }
+
+  .featured-slider-original-price {
+    font-size: 15px;
+  }
+
+  .featured-slider-discount {
+    min-width: 72px;
+    min-height: 60px;
+  }
+
+  .featured-slider-prices,
+  .featured-slider-price-box {
+    width: 100%;
+  }
+
+  .novashop-home-card__content,
+  .novashop-new-arrival-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px 12px;
+  }
+
+  .novashop-home-card__name,
+  .novashop-new-arrival-name {
+    flex-basis: auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    min-width: 0;
+    font-size: clamp(16px, 4.2vw, 18px);
+    line-height: 1.08;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .novashop-home-card__pricing,
+  .novashop-new-arrival-pricing {
+    width: auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    margin-left: 0;
+  }
+
+  .novashop-home-card__prices,
+  .novashop-new-arrival-prices {
+    margin-left: 0;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .novashop-home-card__final-price,
+  .novashop-new-arrival-final-price {
+    font-size: 16px;
+  }
+
+  .novashop-home-card__original-price,
+  .novashop-new-arrival-original-price {
+    font-size: 10px;
+  }
+}
+
+.novashop-recommended-section {
+  margin-top: 24px;
+  margin-bottom: 96px;
+}
+
+.novashop-recommended-block {
+  width: 100%;
+}
+
+.novashop-recommended-block--mobile {
+  display: none;
+}
+
+.novashop-recommended-block.has-slider {
+  --recommended-arrow-space: 88px;
+}
+
+.novashop-recommended-label {
+  margin: 0 0 18px;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111;
+  text-wrap: balance;
+}
+
+.novashop-recommended-block.has-slider .novashop-recommended-label {
+  padding-left: var(--recommended-arrow-space);
+}
+
+.novashop-recommended-slider {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  gap: 16px;
+  align-items: center;
+}
+
+.novashop-recommended-slider:not(.has-slider) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.novashop-recommended-slider:not(.has-slider) .novashop-recommended-viewport {
+  overflow: visible;
+}
+
+.novashop-recommended-slider:not(.has-slider) .novashop-recommended-track {
+  display: block;
+  transform: none !important;
+}
+
+.novashop-recommended-slider:not(.has-slider) .novashop-recommended-slide {
+  width: 100%;
+}
+
+.novashop-recommended-slider:not(.has-slider) .novashop-recommended-slide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.novashop-recommended-viewport {
+  overflow: hidden;
+}
+
+.novashop-recommended-track {
+  --recommended-gap: 22px;
+  display: flex;
+  gap: var(--recommended-gap);
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+.novashop-recommended-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.novashop-recommended-slide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.novashop-recommended-card {
+  overflow: hidden;
+  border: 3px solid #2b2b2b;
+  background: #1d1d1d;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.12);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.novashop-recommended-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 36px rgba(0, 0, 0, 0.18);
+}
+
+.novashop-recommended-card__image-wrap {
+  height: clamp(220px, 24vw, 320px);
+  background: #d8d2ca;
+  overflow: hidden;
+}
+
+.novashop-recommended-card__image,
+.novashop-recommended-card__image--placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.novashop-recommended-card__image {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.novashop-recommended-card:hover .novashop-recommended-card__image {
+  transform: scale(1.03);
+}
+
+.novashop-recommended-card__image--placeholder {
+  background: linear-gradient(135deg, #d8d2ca 0%, #efe7dc 100%);
+}
+
+.novashop-recommended-card__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px 12px;
+}
+
+.novashop-recommended-card__name {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.05;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+
+.novashop-recommended-card__detail {
+  width: 100%;
+  max-width: 132px;
+  aspect-ratio: 1 / 1;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  align-self: center;
+}
+
+.novashop-recommended-card__detail-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.novashop-recommended-card__pricing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.novashop-recommended-card__discount {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  min-height: 44px;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #9be76d 0%, #6ecf4e 100%);
+  color: #10210d;
+  border-radius: 4px;
+  box-shadow: 0 8px 14px rgba(76, 145, 52, 0.18);
+}
+
+.novashop-recommended-card__discount-off {
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  margin-bottom: 3px;
+}
+
+.novashop-recommended-card__discount-value {
+  font-size: 18px;
+  line-height: 0.9;
+  font-weight: 800;
+}
+
+.novashop-recommended-card__prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.novashop-recommended-card__final-price {
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}
+
+.novashop-recommended-card__original-price {
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.52);
+  text-decoration: line-through;
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-slide-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  min-height: 230px;
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-card__image-wrap {
+  height: 100%;
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-card__image {
+  object-position: center center;
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-card__content {
+  min-height: 100%;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 16px;
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-card__name {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1;
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-card__detail {
+  max-width: 116px;
+  margin-inline: auto;
+}
+
+.novashop-recommended-slider.is-two-column .novashop-recommended-card__pricing {
+  width: 100%;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  margin-left: 0;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid > .novashop-recommended-card:nth-child(1),
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid > .novashop-recommended-card:nth-child(2) {
+  grid-column: span 3;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid > .novashop-recommended-card:nth-child(3),
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid > .novashop-recommended-card:nth-child(4),
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid > .novashop-recommended-card:nth-child(5) {
+  grid-column: span 2;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.88fr);
+  min-height: 228px;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-card__image-wrap {
+  height: 100%;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-card__image {
+  object-position: center center;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-card__content {
+  min-height: 100%;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 16px;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-card__name {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  font-size: clamp(20px, 2.1vw, 32px);
+  line-height: 1;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-card__detail {
+  max-width: 112px;
+  margin-inline: auto;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-card__pricing {
+  width: 100%;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin-left: 0;
+}
+
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid > .novashop-recommended-card:nth-child(1) .novashop-recommended-card__pricing,
+.novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid > .novashop-recommended-card:nth-child(2) .novashop-recommended-card__pricing {
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+  margin-left: 0;
+}
+
+.novashop-recommended-arrow {
+  width: 72px;
+  height: 72px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.novashop-recommended-arrow::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border-right: 7px solid #111;
+  border-bottom: 7px solid #111;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.novashop-recommended-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.novashop-recommended-arrow--left::before {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.novashop-recommended-arrow--right::before {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.novashop-recommended-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.novashop-recommended-dot {
+  width: 30px;
+  height: 12px;
+  border-radius: 999px;
+  background: #111;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.novashop-recommended-dot--active {
+  opacity: 1;
+}
+
+.novashop-about-page {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #e8e4de;
+  color: #111;
+  min-height: 100vh;
+  padding: 28px 0 120px;
+}
+
+.novashop-about-shell {
+  width: min(100%, var(--novashop-shell-max-wide));
+  max-width: var(--novashop-shell-max-wide);
+  margin: 0 auto;
+  padding: 0 var(--novashop-shell-pad-wide);
+  min-width: 0;
+}
+
+.novashop-about-eyebrow,
+.novashop-about-section-label {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111;
+  text-transform: uppercase;
+}
+
+.novashop-about-eyebrow {
+  margin-bottom: 26px;
+}
+
+.novashop-about-section-title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.novashop-about-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.92fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.novashop-about-hero__content,
+.novashop-about-hero__panel,
+.novashop-about-composition__card,
+.novashop-about-value-card,
+.novashop-about-cta__inner {
+  border: 2px solid #2b2b2b;
+}
+
+.novashop-about-hero__content {
+  min-height: 540px;
+  padding: 42px 42px 46px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.34), transparent 34%),
+    linear-gradient(135deg, #d8d2ca 0%, #eae5de 56%, #cfc6bb 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.novashop-about-hero__title {
+  margin: 0 0 28px;
+  max-width: 10ch;
+  font-size: clamp(40px, 5.2vw, 70px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.novashop-about-hero__text {
+  max-width: 680px;
+  margin: auto 0 0;
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(17, 17, 17, 0.84);
+}
+
+.novashop-about-hero__actions,
+.novashop-about-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.novashop-about-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease;
+}
+
+.novashop-about-button:hover {
+  transform: translateY(-1px);
+}
+
+.novashop-about-button--dark {
+  background: #111;
+  color: #fff;
+}
+
+.novashop-about-button--ghost {
+  border: 1px solid #111;
+  color: #111;
+  background: transparent;
+}
+
+.novashop-about-button--light {
+  background: #f1ddc2;
+  color: #111;
+}
+
+.novashop-about-hero__panel {
+  min-height: 540px;
+  padding: 34px 30px 30px;
+  background: #181818;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.novashop-about-hero__panel-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.novashop-about-hero__panel-kicker {
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.novashop-about-hero__logo {
+  width: 158px;
+  max-width: 44%;
+  height: auto;
+}
+
+.novashop-about-hero__stat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 0;
+}
+
+.novashop-about-stat {
+  min-height: 160px;
+  padding: 22px 20px;
+  background: #202020;
+}
+
+.novashop-about-stat--image {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 0.8 / 1;
+  background: #111;
+}
+
+.novashop-about-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.novashop-about-stat__caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  padding: 16px 16px 14px;
+  background: rgba(12, 12, 12, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.novashop-about-stat--accent {
+  background: linear-gradient(135deg, #f1ddc2 0%, #d8d2ca 100%);
+  color: #111;
+  min-height: 124px;
+}
+
+.novashop-about-stat__value {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.novashop-about-stat__label {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: inherit;
+  opacity: 0.86;
+}
+
+.novashop-about-story,
+.novashop-about-values,
+.novashop-about-cta {
+  margin-top: 68px;
+}
+
+.novashop-about-story__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.novashop-about-story__copy {
+  padding: 8px 18px 0 0;
+}
+
+.novashop-about-story__copy .novashop-about-section-label {
+  margin-bottom: 18px;
+}
+
+.novashop-about-story__copy .novashop-about-section-title {
+  max-width: 10.5ch;
+  font-size: clamp(24px, 2.8vw, 28px);
+  line-height: 0.98;
+  letter-spacing: 0.025em;
+}
+
+.novashop-about-story__text,
+.novashop-about-values__intro {
+  margin: 22px 0 0;
+  max-width: 50ch;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(17, 17, 17, 0.8);
+}
+
+.novashop-about-story__visual {
+  min-width: 0;
+}
+
+.novashop-about-composition {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.novashop-about-composition__card {
+  min-height: 220px;
+  padding: 24px;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+
+.novashop-about-composition__card--large {
+  grid-column: 1 / -1;
+  min-height: 300px;
+  color: #fff;
+}
+
+.novashop-about-composition__card--image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 16, 16, 0.08) 0%, rgba(16, 16, 16, 0.66) 100%);
+  z-index: 1;
+}
+
+.novashop-about-composition__label {
+  display: inline-flex;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.novashop-about-composition__card strong {
+  font-size: 32px;
+  line-height: 0.98;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.novashop-about-composition__card > *:not(img) {
+  position: relative;
+  z-index: 2;
+}
+
+.novashop-about-composition__card p {
+  margin: 14px 0 0;
+  max-width: 28ch;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.novashop-about-composition__card--small {
+  min-height: 136px;
+  color: #111;
+}
+
+.novashop-about-composition__card--small.novashop-about-composition__card--image {
+  color: #fff;
+}
+
+.novashop-about-composition__card--light::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 14, 14, 0.34) 100%);
+}
+
+.novashop-about-composition__card--dark {
+  color: #fff;
+}
+
+.novashop-about-composition__card--light {
+  color: #fff;
+}
+
+.novashop-about-composition__number,
+.novashop-about-value-card__index {
+  display: inline-flex;
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.novashop-about-values__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 470px);
+  gap: 24px;
+  align-items: end;
+}
+
+.novashop-about-values__intro {
+  margin-top: 0;
+}
+
+.novashop-about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.novashop-about-value-card {
+  min-height: 210px;
+  padding: 28px 24px;
+  background: #fbf8f3;
+}
+
+.novashop-about-value-card h3 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.novashop-about-value-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(17, 17, 17, 0.78);
+}
+
+.novashop-about-cta__inner {
+  background: #181818;
+  color: #fff;
+  padding: 30px 36px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(360px, 1.1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.novashop-about-cta .novashop-about-section-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.novashop-about-cta__copy {
+  max-width: 720px;
+}
+
+.novashop-about-cta .novashop-about-section-title {
+  max-width: 12ch;
+  font-size: clamp(28px, 3.3vw, 42px);
+  line-height: 1;
+}
+
+.novashop-about-cta__text {
+  margin: 14px 0 0;
+  max-width: 42ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.novashop-about-cta__visual {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.novashop-about-cta__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 15, 15, 0.22) 0%, rgba(15, 15, 15, 0.48) 100%);
+  z-index: 1;
+}
+
+.novashop-about-cta__image {
+  width: 100%;
+  height: 220px;
+  display: block;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.novashop-about-cta__actions {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  z-index: 2;
+  margin-top: 0;
+}
+
+.novashop-contact-page {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #e8e4de;
+  color: #111;
+  min-height: 100vh;
+  padding: 28px 0 120px;
+}
+
+.novashop-contact-shell {
+  width: min(100%, var(--novashop-shell-max-wide));
+  max-width: var(--novashop-shell-max-wide);
+  margin: 0 auto;
+  padding: 0 var(--novashop-shell-pad-wide);
+  min-width: 0;
+}
+
+.novashop-contact-eyebrow,
+.novashop-contact-section-label {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111;
+  text-transform: uppercase;
+}
+
+.novashop-contact-section-title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.novashop-contact-hero__grid,
+.novashop-contact-details__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.82fr);
+  gap: 22px;
+}
+
+.novashop-contact-hero__content,
+.novashop-contact-hero__panel,
+.novashop-contact-card,
+.novashop-contact-details__panel,
+.novashop-contact-message {
+  border: 2px solid #2b2b2b;
+}
+
+.novashop-contact-hero__content {
+  min-height: 440px;
+  padding: 42px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.34), transparent 34%),
+    linear-gradient(135deg, #d8d2ca 0%, #ebe5dc 58%, #d2c9be 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.novashop-contact-hero__title {
+  margin: 0 0 24px;
+  max-width: 9ch;
+  font-size: clamp(56px, 7vw, 90px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.novashop-contact-hero__text,
+.novashop-contact-message__text {
+  margin: auto 0 0;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(17, 17, 17, 0.82);
+}
+
+.novashop-contact-hero__panel {
+  min-height: 440px;
+  padding: 30px;
+  background: #181818;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.novashop-contact-hero__panel-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.novashop-contact-hero__image-wrap {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  aspect-ratio: 0.92 / 1;
+  background: #111;
+}
+
+.novashop-contact-hero__image-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 16, 16, 0.06) 0%, rgba(16, 16, 16, 0.22) 100%);
+  z-index: 1;
+}
+
+.novashop-contact-hero__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.novashop-contact-highlight {
+  padding: 22px 20px;
+  background: #202020;
+}
+
+.novashop-contact-highlight--accent {
+  margin-top: auto;
+  background: linear-gradient(135deg, #f1ddc2 0%, #d8d2ca 100%);
+  color: #111;
+}
+
+.novashop-contact-highlight strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.novashop-contact-highlight p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.novashop-contact-info,
+.novashop-contact-details {
+  margin-top: 68px;
+}
+
+.novashop-contact-info__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.novashop-contact-card {
+  min-height: 250px;
+  padding: 28px 24px;
+  background: #fbf8f3;
+}
+
+.novashop-contact-card__index {
+  display: inline-flex;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.novashop-contact-card h2 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.novashop-contact-card p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(17, 17, 17, 0.78);
+}
+
+.novashop-contact-link {
+  color: #111;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.novashop-contact-details__panel,
+.novashop-contact-message {
+  min-height: 420px;
+  padding: 32px 30px;
+}
+
+.novashop-contact-details__panel {
+  background: #111;
+  color: #fff;
+}
+
+.novashop-contact-details__panel .novashop-contact-section-label,
+.novashop-contact-message .novashop-contact-section-label {
+  color: inherit;
+}
+
+.novashop-contact-detail-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.novashop-contact-detail-item {
+  padding: 18px 18px 20px;
+  background: #202020;
+}
+
+.novashop-contact-detail-item span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.novashop-contact-detail-item strong {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.novashop-contact-message {
+  background: linear-gradient(135deg, #f3ede4 0%, #ddd2c5 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.novashop-contact-message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+@media (max-width: 1100px) {
+  .site-header__container {
+    gap: 18px;
+  }
+
+  .site-header__logo {
+    width: 172px;
+  }
+
+  .site-header__nav {
+    gap: 24px;
+  }
+
+  .site-footer__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .novashop-contact-shell {
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+
+  .novashop-contact-hero__grid,
+  .novashop-contact-details__grid,
+  .novashop-contact-info__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-contact-hero__content,
+  .novashop-contact-hero__panel,
+  .novashop-contact-details__panel,
+  .novashop-contact-message {
+    min-height: auto;
+  }
+
+  .novashop-about-shell {
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+
+  .novashop-about-hero__grid,
+  .novashop-about-story__grid,
+  .novashop-about-values__header,
+  .novashop-about-values__grid,
+  .novashop-about-cta__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-about-cta__inner {
+    display: grid;
+  }
+
+  .novashop-about-hero__content,
+  .novashop-about-hero__panel {
+    min-height: auto;
+  }
+
+  .novashop-about-hero__title {
+    max-width: 11ch;
+  }
+
+  .novashop-about-values__intro {
+    margin-top: 18px;
+  }
+
+  .novashop-recommended-block.has-slider {
+    --recommended-arrow-space: 66px;
+  }
+
+  .novashop-recommended-slider {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    gap: 10px;
+  }
+
+  .novashop-recommended-slide-grid,
+  .novashop-recommended-slider:not(.has-slider) .novashop-recommended-slide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__image-wrap {
+    height: clamp(220px, 28vw, 320px);
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__image-wrap {
+    height: clamp(220px, 28vw, 320px);
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__content {
+    padding: 14px 16px 12px;
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__content {
+    padding: 14px 16px 12px;
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__name {
+    max-width: none;
+    text-align: left;
+    font-size: 20px;
+    line-height: 1.05;
+  }
+
+  .novashop-recommended-card__detail,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__detail,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__detail {
+    max-width: 104px;
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__name {
+    max-width: none;
+    text-align: left;
+    font-size: 20px;
+    line-height: 1.05;
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__pricing {
+    width: auto;
+    justify-content: flex-start;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__pricing {
+    width: auto;
+    justify-content: flex-start;
+    align-items: center;
+    margin-left: 0;
+  }
+
+  .novashop-recommended-arrow {
+    width: 56px;
+    height: 56px;
+  }
+
+  .novashop-recommended-arrow::before {
+    width: 24px;
+    height: 24px;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+  }
+}
+
+@media (max-width: 980px) {
+  body.site-header-menu-open {
+    overflow: hidden;
+  }
+
+  .site-header__container {
+    width: 100%;
+    min-height: 76px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    position: relative;
+    justify-content: space-between;
+  }
+
+  .site-header__menu-toggle,
+  .site-header__submenu-toggle {
+    display: inline-flex;
+  }
+
+  .site-header__dropdown-trigger::after {
+    display: none;
+  }
+
+  .site-header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px 18px;
+    background: #050505;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.26);
+    z-index: 60;
+  }
+
+  .site-header__nav.is-open {
+    display: flex;
+  }
+
+  .site-header__nav > a,
+  .site-header__dropdown-row {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header__dropdown {
+    width: 100%;
+    display: block;
+  }
+
+  .site-header__dropdown::after {
+    display: none;
+  }
+
+  .site-header__dropdown-menu {
+    position: static;
+    min-width: 0;
+    margin-top: 2px;
+    padding: 0 0 0 14px;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    background: transparent;
+    display: none;
+  }
+
+  .site-header__dropdown-menu::before {
+    display: none;
+  }
+
+  .site-header__dropdown.is-open .site-header__dropdown-menu {
+    display: block;
+  }
+
+  .site-header__dropdown-menu a {
+    padding: 12px 2px;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-header__container {
+    min-height: 76px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .site-header__nav {
+    width: auto;
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .site-header__dropdown-menu {
+    top: calc(100% + 8px);
+  }
+
+  .site-footer__container {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__brand,
+  .site-footer__column {
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-footer__brand-inner,
+  .site-footer__copyright {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .novashop-contact-page {
+    padding: 18px 0 88px;
+  }
+
+  .novashop-contact-shell {
+    padding: 0 18px;
+  }
+
+  .novashop-contact-eyebrow,
+  .novashop-contact-section-label {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .novashop-contact-section-title {
+    font-size: clamp(28px, 10vw, 42px);
+    line-height: 1;
+  }
+
+  .novashop-contact-hero__content,
+  .novashop-contact-hero__panel,
+  .novashop-contact-card,
+  .novashop-contact-details__panel,
+  .novashop-contact-message {
+    padding: 24px 20px;
+  }
+
+  .novashop-contact-hero__panel {
+    gap: 14px;
+  }
+
+  .novashop-contact-hero__image-wrap {
+    aspect-ratio: 1 / 1;
+  }
+
+  .novashop-contact-hero__title {
+    margin-bottom: 16px;
+    font-size: clamp(38px, 14vw, 56px);
+  }
+
+  .novashop-contact-hero__text,
+  .novashop-contact-message__text,
+  .novashop-contact-card p,
+  .novashop-contact-highlight p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .novashop-contact-card h2,
+  .novashop-contact-highlight strong,
+  .novashop-contact-detail-item strong {
+    font-size: 24px;
+  }
+
+  .novashop-contact-card,
+  .novashop-contact-details__panel,
+  .novashop-contact-message {
+    min-height: 0;
+  }
+
+  .novashop-contact-detail-item {
+    padding: 16px;
+  }
+
+  .novashop-contact-message__actions .novashop-about-button {
+    width: 100%;
+  }
+
+  .site-header__nav a,
+  .site-header__dropdown-trigger {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+
+  .novashop-about-page {
+    padding: 18px 0 88px;
+  }
+
+  .novashop-about-shell {
+    padding: 0 18px;
+  }
+
+  .novashop-about-eyebrow,
+  .novashop-about-section-label {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .novashop-about-section-title {
+    font-size: clamp(28px, 10vw, 42px);
+    line-height: 1;
+  }
+
+  .novashop-about-hero__content,
+  .novashop-about-hero__panel,
+  .novashop-about-value-card,
+  .novashop-about-cta__inner {
+    padding: 24px 20px;
+  }
+
+  .novashop-about-hero__panel-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .novashop-about-hero__logo {
+    max-width: 150px;
+  }
+
+  .novashop-about-stat--image {
+    aspect-ratio: auto;
+  }
+
+  .novashop-about-image {
+    object-position: center center;
+  }
+
+  .novashop-about-stat__caption {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 16px;
+    background: #151515;
+    backdrop-filter: none;
+  }
+
+  .novashop-about-hero__title {
+    margin-bottom: 16px;
+    font-size: clamp(38px, 14vw, 58px);
+  }
+
+  .novashop-about-hero__text,
+  .novashop-about-story__text,
+  .novashop-about-values__intro {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .novashop-about-hero__stat-grid,
+  .novashop-about-composition,
+  .novashop-about-values__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-about-composition__card--large,
+  .novashop-about-stat--accent {
+    grid-column: auto;
+  }
+
+  .novashop-about-composition__card strong {
+    font-size: 28px;
+  }
+
+  .novashop-about-composition__card,
+  .novashop-about-value-card {
+    min-height: 0;
+  }
+
+  .novashop-about-composition__card--large {
+    min-height: 260px;
+  }
+
+  .novashop-about-cta__visual {
+    min-height: 0;
+    display: block;
+    overflow: hidden;
+  }
+
+  .novashop-about-cta__image {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .novashop-about-cta__actions {
+    position: static;
+    right: auto;
+    bottom: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px 0 0;
+    margin-top: 0;
+  }
+
+  .novashop-about-button {
+    width: 100%;
+  }
+
+  .novashop-recommended-section {
+    margin-top: 12px;
+    margin-bottom: 72px;
+  }
+
+  .novashop-recommended-block.has-slider .novashop-recommended-label {
+    padding-left: 0;
+  }
+
+  .novashop-recommended-label {
+    font-size: 18px;
+  }
+
+  .novashop-recommended-slider,
+  .novashop-recommended-slider.has-slider {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-recommended-slide-grid,
+  .novashop-recommended-slider:not(.has-slider) .novashop-recommended-slide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card,
+  .novashop-recommended-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__image-wrap {
+    height: clamp(220px, 52vw, 320px);
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__image-wrap {
+    height: clamp(220px, 52vw, 320px);
+  }
+
+  .novashop-recommended-card__content {
+    padding: 12px 14px 11px;
+  }
+
+  .novashop-recommended-card__detail,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__detail,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__detail {
+    max-width: 92px;
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__content {
+    padding: 12px 14px 11px;
+  }
+
+  .novashop-recommended-card__name {
+    font-size: 18px;
+  }
+
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__name {
+    font-size: 18px;
+    line-height: 1.05;
+  }
+
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__name {
+    font-size: 18px;
+    line-height: 1.05;
+  }
+
+  .novashop-recommended-card__final-price {
+    font-size: 17px;
+  }
+
+  .novashop-recommended-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header__container {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .site-header__logo {
+    width: min(168px, 60vw);
+  }
+
+  .site-header__nav {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .site-header__dropdown {
+    justify-content: flex-start;
+  }
+
+  .site-header__dropdown::after {
+    display: none;
+  }
+
+  .site-header__dropdown-menu {
+    left: auto;
+    width: 100%;
+    transform: none;
+  }
+
+  .site-header__dropdown-menu::before {
+    left: auto;
+    transform: none;
+  }
+
+  .site-header__dropdown:hover .site-header__dropdown-menu,
+  .site-header__dropdown:focus-within .site-header__dropdown-menu {
+    transform: none;
+  }
+
+  .site-footer {
+    padding-top: 28px;
+  }
+
+  .novashop-home-secondary-grid {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .novashop-home-card__content,
+  .novashop-new-arrival-content {
+    gap: 12px;
+  }
+
+  .novashop-home-card__pricing,
+  .novashop-new-arrival-pricing {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header__nav a,
+  .site-header__dropdown-trigger {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .site-header__menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .featured-section-inner,
+  .novashop-category-featured-section .featured-section-inner,
+  .novashop-about-shell,
+  .novashop-contact-shell {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .featured-slider-card,
+  .novashop-category-featured-section .featured-slider-card {
+    border-width: 3px;
+  }
+
+  .featured-slider-main {
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+    display: block;
+    background: transparent;
+  }
+
+  .featured-slider-main img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+    object-position: center center;
+    background: transparent;
+  }
+
+  .featured-slider-side {
+    padding: 14px;
+  }
+
+  .featured-slider-name {
+    font-size: 20px;
+    max-width: 10ch;
+  }
+
+  .featured-slider-gallery {
+    gap: 3px;
+  }
+
+  .featured-slider-gallery img {
+    border-width: 3px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .featured-slider-price-meta {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .featured-slider-original-price {
+    font-size: 12px;
+  }
+
+  .featured-slider-final-price {
+    font-size: 18px;
+  }
+
+  .featured-slider-discount {
+    min-width: 60px;
+    min-height: 52px;
+    padding: 6px 7px;
+  }
+
+  .featured-slider-discount-value {
+    font-size: 17px;
+  }
+
+  .novashop-recommended-section {
+    margin-top: 10px;
+    margin-bottom: 64px;
+  }
+
+  .novashop-recommended-block--desktop {
+    display: none;
+  }
+
+  .novashop-recommended-block--mobile {
+    display: block;
+  }
+
+  .novashop-recommended-slider,
+  .novashop-recommended-slider.has-slider {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-recommended-track {
+    gap: 14px;
+  }
+
+  .novashop-recommended-slide-grid,
+  .novashop-recommended-slider:not(.has-slider) .novashop-recommended-slide-grid,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-slide-grid,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-slide-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .novashop-recommended-card,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card {
+    display: block;
+    min-height: 0;
+    border-width: 3px;
+  }
+
+  .novashop-recommended-card__image-wrap,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__image-wrap,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__image-wrap {
+    height: auto;
+    background: transparent;
+  }
+
+  .novashop-recommended-card__image,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__image,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .novashop-recommended-card__content,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__content,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: stretch;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .novashop-recommended-card__name,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__name,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__name {
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    font-size: clamp(16px, 4.2vw, 18px);
+    line-height: 1.08;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .novashop-recommended-card__detail,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__detail,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__detail {
+    display: none;
+  }
+
+  .novashop-recommended-card__pricing,
+  .novashop-recommended-slider.is-two-column .novashop-recommended-card__pricing,
+  .novashop-recommended-slider.is-five-layout .novashop-recommended-card__pricing {
+    width: auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    margin-left: 0;
+  }
+
+  .novashop-recommended-card__prices {
+    margin-left: 0;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .novashop-recommended-card__final-price {
+    font-size: 16px;
+  }
+
+  .novashop-recommended-card__original-price {
+    font-size: 10px;
+  }
+
+  .novashop-home-card__discount,
+  .novashop-new-arrival-discount,
+  .novashop-recommended-card__discount {
+    min-width: 62px;
+    min-height: 54px;
+    padding: 6px 8px;
+  }
+
+  .novashop-home-card__discount-value,
+  .novashop-new-arrival-discount-value,
+  .novashop-recommended-card__discount-value {
+    font-size: 18px;
+  }
+
+  .novashop-home-card__final-price,
+  .novashop-new-arrival-final-price,
+  .novashop-recommended-card__final-price {
+    font-size: 15px;
+  }
+
+  .novashop-home-card__original-price,
+  .novashop-new-arrival-original-price,
+  .novashop-recommended-card__original-price {
+    font-size: 10px;
+  }
+
+  .novashop-recommended-dots {
+    margin-top: 12px;
+  }
+
+  .novashop-about-page,
+  .novashop-contact-page {
+    padding-bottom: 76px;
+  }
+
+  .novashop-about-hero__content,
+  .novashop-about-hero__panel,
+  .novashop-about-value-card,
+  .novashop-about-cta__inner,
+  .novashop-contact-hero__content,
+  .novashop-contact-hero__panel,
+  .novashop-contact-card,
+  .novashop-contact-details__panel,
+  .novashop-contact-message {
+    padding: 18px 16px;
+  }
+
+  .novashop-about-hero__title,
+  .novashop-contact-hero__title {
+    font-size: clamp(26px, 9vw, 38px);
+    line-height: 0.98;
+  }
+
+  .novashop-about-section-title,
+  .novashop-contact-section-title {
+    font-size: clamp(24px, 9vw, 34px);
+    line-height: 1;
+  }
+
+  .novashop-about-hero__text,
+  .novashop-about-story__text,
+  .novashop-about-values__intro,
+  .novashop-about-cta__text,
+  .novashop-contact-hero__text,
+  .novashop-contact-message__text,
+  .novashop-contact-card p,
+  .novashop-contact-highlight p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .novashop-about-stat__value,
+  .novashop-contact-highlight strong,
+  .novashop-contact-card h2,
+  .novashop-contact-detail-item strong {
+    font-size: 20px;
+  }
+
+  .novashop-about-composition__card {
+    padding: 18px;
+  }
+
+  .novashop-about-composition__card strong,
+  .novashop-about-value-card h3 {
+    font-size: 22px;
+  }
+
+  .novashop-about-composition__card p,
+  .novashop-about-value-card p,
+  .novashop-contact-link {
+    font-size: 14px;
+  }
+
+  .novashop-about-cta__inner {
+    gap: 16px;
+  }
+
+  .novashop-about-cta__copy,
+  .novashop-about-cta__text {
+    max-width: none;
+  }
+
+  .novashop-about-cta__visual {
+    border-width: 1px;
+  }
+
+  .novashop-about-cta__actions {
+    padding-top: 14px;
+  }
+
+  .novashop-contact-hero__image-wrap,
+  .novashop-about-stat--image {
+    min-height: 0;
+  }
+
+  .novashop-home-card__content {
+    gap: 10px;
+  }
+
+  .novashop-home-card__name,
+  .novashop-new-arrival-name {
+    flex-basis: 100%;
+  }
+
+  .novashop-home-card__pricing,
+  .novashop-new-arrival-pricing {
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 1600px) {
+  .home-homepage-layout {
+    padding-top: 64px;
+    padding-bottom: 144px;
+  }
+
+  .site-header__container,
+  .site-footer__container,
+  .home-section__inner,
+  .featured-section-inner {
+    width: min(100%, 1780px);
+  }
+
+  .novashop-about-shell,
+  .novashop-contact-shell,
+  .novashop-category-featured-section .featured-section-inner {
+    width: min(100%, 1880px);
+  }
+
+  .novashop-home-secondary-grid {
+    grid-template-columns: repeat(2, minmax(320px, 500px));
+    gap: clamp(48px, 7vw, 200px);
+  }
+}
+
+.novashop-home-carousel-section--discounts .novashop-home-card__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+}
+
+.novashop-home-carousel-section--discounts .novashop-home-card__name {
+  margin: 0;
+  min-width: 0;
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.novashop-home-carousel-section--discounts .novashop-home-card__pricing {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: 0;
+  min-width: 210px;
+}
+
+.novashop-home-carousel-section--discounts .novashop-home-card__prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 98px;
+  text-align: right;
+}
+
+.novashop-home-carousel-section--discounts .novashop-home-card__final-price {
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.novashop-home-carousel-section--discounts .novashop-home-card__original-price {
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .novashop-home-carousel-section--discounts .novashop-home-card__content {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .novashop-home-carousel-section--discounts .novashop-home-card__pricing {
+    min-width: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .novashop-home-carousel-section--discounts .novashop-home-card__prices {
+    min-width: 0;
+  }
+}
+
+.novashop-about-story__grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(420px, 0.85fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.novashop-about-story__copy {
+  padding: 4px 12px 0 0;
+}
+
+.novashop-about-story__copy .novashop-about-section-title {
+  max-width: 8ch;
+  font-size: clamp(36px, 3.8vw, 42px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+
+.novashop-about-story__text {
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.novashop-about-composition {
+  gap: 14px;
+}
+
+.novashop-about-composition__card--large {
+  min-height: 350px;
+}
+
+.novashop-about-composition__card--small {
+  min-height: 170px;
+}
+
+.novashop-about-composition__card strong {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.novashop-about-composition__card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.novashop-about-hero__intro {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.novashop-about-eyebrow {
+  margin: 0;
+}
+
+.novashop-contact-page {
+  padding: 40px 0 0;
+}
+
+.novashop-contact-shell {
+  width: min(1680px, calc(100% - 96px));
+  margin: 0 auto;
+}
+
+.novashop-contact-hero {
+  padding: 0 0 48px;
+}
+
+.novashop-contact-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(360px, 0.95fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.novashop-contact-hero__content {
+  border: 1px solid rgba(25, 25, 25, 0.65);
+  padding: 48px 50px 40px;
+  min-height: 100%;
+}
+
+.novashop-contact-eyebrow {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #111;
+}
+
+.novashop-contact-hero__title {
+  margin: 0;
+  font-size: clamp(3.5rem, 5.5vw, 5.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-transform: uppercase;
+  max-width: 280px;
+}
+
+.novashop-contact-hero__text {
+  margin: 56px 0 0;
+  max-width: 760px;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: rgba(17, 17, 17, 0.82);
+}
+
+.novashop-contact-hero__panel {
+  background: #0d0d0f;
+  color: #f5f1ea;
+  padding: 34px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 100%;
+}
+
+.novashop-contact-hero__panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.novashop-contact-hero__panel-kicker {
+  font-size: 0.86rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 234, 0.88);
+}
+
+.novashop-contact-hero__image-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: #151515;
+}
+
+.novashop-contact-hero__image {
+  display: block;
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+}
+
+.novashop-contact-hero__card {
+  padding: 26px 26px 24px;
+}
+
+.novashop-contact-hero__card--dark {
+  background: #1a1a1d;
+  color: #f5f1ea;
+}
+
+.novashop-contact-hero__card--light {
+  background: #e8dcc8;
+  color: #111;
+}
+
+.novashop-contact-hero__card-title {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.novashop-contact-hero__card-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 1180px) {
+  .novashop-contact-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-contact-hero__title {
+    max-width: 100%;
+  }
+
+  .novashop-contact-hero__text {
+    margin-top: 48px;
+    max-width: 100%;
+  }
+
+  .novashop-contact-hero__image {
+    height: 520px;
+  }
+}
+
+@media (max-width: 767px) {
+  .novashop-contact-page {
+    padding-top: 28px;
+  }
+
+  .novashop-contact-shell {
+    width: min(100% - 32px, 1680px);
+  }
+
+  .novashop-contact-hero__content {
+    padding: 32px 24px 30px;
+  }
+
+  .novashop-contact-hero__title {
+    font-size: clamp(2.8rem, 14vw, 4.4rem);
+    line-height: 0.94;
+  }
+
+  .novashop-contact-hero__text {
+    margin-top: 32px;
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .novashop-contact-hero__panel {
+    padding: 24px;
+  }
+
+  .novashop-contact-hero__image {
+    height: 420px;
+  }
+
+  .novashop-contact-hero__card {
+    padding: 22px 20px;
+  }
+}
+
+.novashop-contact-channels {
+  padding: 26px 0 48px;
+}
+
+.novashop-contact-section-label {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.novashop-contact-channels__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.novashop-contact-channel-card {
+  min-height: 320px;
+  border: 1px solid rgba(25, 25, 25, 0.65);
+  padding: 38px 30px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.novashop-contact-channel-card__index {
+  display: inline-block;
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: rgba(17, 17, 17, 0.72);
+}
+
+.novashop-contact-channel-card__title {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.novashop-contact-channel-card__text {
+  margin: 0 0 30px;
+  max-width: 360px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(17, 17, 17, 0.82);
+}
+
+.novashop-contact-channel-card__link {
+  margin-top: auto;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111;
+  text-decoration: none;
+}
+
+.novashop-contact-channel-card__link:hover {
+  opacity: 0.72;
+}
+
+@media (max-width: 1180px) {
+  .novashop-contact-channels__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .novashop-contact-channel-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .novashop-contact-channels {
+    padding: 18px 0 34px;
+  }
+
+  .novashop-contact-channel-card {
+    padding: 28px 22px 24px;
+  }
+
+  .novashop-contact-channel-card__title {
+    font-size: clamp(1.8rem, 9vw, 2.6rem);
+  }
+
+  .novashop-contact-channel-card__text {
+    margin-bottom: 24px;
+    font-size: 0.98rem;
+  }
+}
+
+.novashop-contact-info {
+  padding: 18px 0 72px;
+}
+
+.novashop-contact-info__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.novashop-contact-info__main {
+  background: #050505;
+  color: #f5f1ea;
+  padding: 40px 38px 40px;
+  min-height: 100%;
+}
+
+.novashop-contact-info__eyebrow,
+.novashop-contact-info__aside-eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.novashop-contact-info__title {
+  margin: 0 0 30px;
+  max-width: 860px;
+  font-size: clamp(2.7rem, 4.4vw, 4.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.novashop-contact-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.novashop-contact-info__item {
+  background: #1a1a1d;
+  padding: 22px 24px 20px;
+}
+
+.novashop-contact-info__item-label {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 234, 0.82);
+}
+
+.novashop-contact-info__item-value {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #f5f1ea;
+}
+
+.novashop-contact-info__aside {
+  border: 1px solid rgba(25, 25, 25, 0.65);
+  padding: 40px 38px 30px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.novashop-contact-info__aside-title {
+  margin: 0 0 24px;
+  max-width: 500px;
+  font-size: clamp(2.6rem, 4.2vw, 4.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.novashop-contact-info__aside-text {
+  margin: 0 0 30px;
+  max-width: 470px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(17, 17, 17, 0.82);
+}
+
+.novashop-contact-info__actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.novashop-contact-info__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.novashop-contact-info__button:hover {
+  opacity: 0.8;
+}
+
+.novashop-contact-info__button--dark {
+  background: #050505;
+  color: #f5f1ea;
+}
+
+.novashop-contact-info__button--light {
+  background: #ead8b6;
+  color: #111;
+}
+
+@media (max-width: 1180px) {
+  .novashop-contact-info__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .novashop-contact-info {
+    padding: 12px 0 48px;
+  }
+
+  .novashop-contact-info__main,
+  .novashop-contact-info__aside {
+    padding: 28px 22px;
+  }
+
+  .novashop-contact-info__title,
+  .novashop-contact-info__aside-title {
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+  }
+
+  .novashop-contact-info__aside-text {
+    line-height: 1.7;
+  }
+
+  .novashop-contact-info__actions {
+    gap: 12px;
+  }
+
+  .novashop-contact-info__button {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 18px;
+  }
+}

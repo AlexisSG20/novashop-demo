@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaShop</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__container">
+    <a href="index.html" class="site-header__brand">
+      <img
+        src="assets/images/logo-novashop.svg"
+        alt="NovaShop"
+        class="site-header__logo"
+      >
+    </a>
+
+    <button
+      class="site-header__menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-header-nav"
+      aria-label="Abrir menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-header__nav" id="site-header-nav">
+        <a href="index.html">Inicio</a>
+
+        <div class="site-header__dropdown">
+            <div class="site-header__dropdown-row">
+            <a
+                href="productos.html"
+                class="site-header__dropdown-trigger is-active"
+                aria-haspopup="true"
+            >
+                Productos
+            </a>
+
+            <button
+                class="site-header__submenu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-header-products-menu"
+                aria-label="Mostrar subcategorias de productos"
+            ></button>
+            </div>
+
+            <div class="site-header__dropdown-menu" id="site-header-products-menu">
+            <a href="hombre.html">Hombre</a>
+            <a href="mujer.html" class="is-active">Mujer</a>
+            </div>
+        </div>
+
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="novashop-category-page">
+  <section class="featured-section novashop-category-featured-section">
+    <div class="featured-section-inner">
+      <h1 class="featured-page-title">MUJER</h1>
+
+      <div class="featured-slider-block">
+        <h2 class="featured-slider-label">DESTACADOS</h2>
+
+        <div class="featured-slider-wrapper novashop-featured-slider-wrapper has-slider">
+          <button class="featured-slider-arrow featured-slider-arrow--left" aria-label="Anterior" type="button">
+            &#10094;
+          </button>
+
+          <div class="featured-slider-track">
+            <article class="featured-slider-card is-active">
+              <div class="featured-slider-main">
+                <img src="assets/images/products/fondo5.jpg" alt="SUBAR">
+              </div>
+
+              <aside class="featured-slider-side">
+                <h3 class="featured-slider-name">SUBAR</h3>
+
+                <div class="featured-slider-gallery">
+                  <img src="assets/images/products/mini5_1.jpg" alt="SUBAR miniatura 1">
+                  <img src="assets/images/products/mini5_2.jpg" alt="SUBAR miniatura 2">
+                  <img src="assets/images/products/mini5_3.jpg" alt="SUBAR miniatura 3">
+                  <img src="assets/images/products/mini5_4.jpg" alt="SUBAR miniatura 4">
+                </div>
+
+                <div class="featured-slider-pricing">
+                  <div class="featured-slider-price-box">
+                    <div class="featured-slider-price-meta">
+                      <span class="featured-slider-original-price">S/. 200.00</span>
+                      <span class="featured-slider-discount">
+                        <span class="featured-slider-discount-off">OFF</span>
+                        <span class="featured-slider-discount-value">-60%</span>
+                      </span>
+                    </div>
+
+                    <span class="featured-slider-final-price">S/. 80.00</span>
+                  </div>
+                </div>
+              </aside>
+            </article>
+
+            <article class="featured-slider-card">
+              <div class="featured-slider-main">
+                <img src="assets/images/products/fondo4.jpg" alt="TENSONT">
+              </div>
+
+              <aside class="featured-slider-side">
+                <h3 class="featured-slider-name">TENSONT</h3>
+
+                <div class="featured-slider-gallery">
+                  <img src="assets/images/products/mini4_1.jpg" alt="TENSONT miniatura 1">
+                  <img src="assets/images/products/mini4_2.jpg" alt="TENSONT miniatura 2">
+                  <img src="assets/images/products/mini4_3.jpg" alt="TENSONT miniatura 3">
+                  <img src="assets/images/products/mini4_4.jpg" alt="TENSONT miniatura 4">
+                </div>
+
+                <div class="featured-slider-pricing">
+                  <div class="featured-slider-price-box">
+                    <div class="featured-slider-price-meta">
+                      <span class="featured-slider-original-price">S/. 180.00</span>
+                      <span class="featured-slider-discount">
+                        <span class="featured-slider-discount-off">OFF</span>
+                        <span class="featured-slider-discount-value">-40%</span>
+                      </span>
+                    </div>
+
+                    <span class="featured-slider-final-price">S/. 108.00</span>
+                  </div>
+                </div>
+              </aside>
+            </article>
+          </div>
+
+          <button class="featured-slider-arrow featured-slider-arrow--right" aria-label="Siguiente" type="button">
+            &#10095;
+          </button>
+        </div>
+
+        <div class="featured-slider-dots" aria-label="Indicadores de destacados">
+          <span class="featured-slider-dot featured-slider-dot--active"></span>
+          <span class="featured-slider-dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="novashop-new-arrivals-section">
+        <div class="featured-section-inner">
+            <div class="novashop-new-arrivals-block has-slider">
+            <h2 class="novashop-new-arrivals-label">NOVEDADES</h2>
+
+            <div class="novashop-new-arrivals-slider has-slider" data-visible-desktop="3" data-visible-tablet="2" data-visible-mobile="1">
+                <button class="novashop-new-arrivals-arrow novashop-new-arrivals-arrow--left" aria-label="Anterior" type="button"></button>
+
+                <div class="novashop-new-arrivals-viewport">
+                <div class="novashop-new-arrivals-track">
+                    <article class="novashop-new-arrival-card">
+                    <div class="novashop-new-arrival-image-wrap">
+                        <img class="novashop-new-arrival-image" src="assets/images/products/mini5_1.jpg" alt="SUBAR">
+                    </div>
+
+                    <div class="novashop-new-arrival-content">
+                        <h3 class="novashop-new-arrival-name">SUBAR</h3>
+
+                        <div class="novashop-new-arrival-pricing">
+                        <span class="novashop-new-arrival-discount">
+                            <span class="novashop-new-arrival-discount-off">OFF</span>
+                            <span class="novashop-new-arrival-discount-value">-60%</span>
+                        </span>
+
+                        <div class="novashop-new-arrival-prices">
+                            <span class="novashop-new-arrival-final-price">S/. 80.00</span>
+                            <span class="novashop-new-arrival-original-price">S/. 200.00</span>
+                        </div>
+                        </div>
+                    </div>
+                    </article>
+
+                    <article class="novashop-new-arrival-card">
+                    <div class="novashop-new-arrival-image-wrap">
+                        <img class="novashop-new-arrival-image" src="assets/images/products/mini4_2.jpg" alt="TENSONT">
+                    </div>
+
+                    <div class="novashop-new-arrival-content">
+                        <h3 class="novashop-new-arrival-name">TENSONT</h3>
+
+                        <div class="novashop-new-arrival-pricing">
+                        <span class="novashop-new-arrival-discount">
+                            <span class="novashop-new-arrival-discount-off">OFF</span>
+                            <span class="novashop-new-arrival-discount-value">-40%</span>
+                        </span>
+
+                        <div class="novashop-new-arrival-prices">
+                            <span class="novashop-new-arrival-final-price">S/. 108.00</span>
+                            <span class="novashop-new-arrival-original-price">S/. 180.00</span>
+                        </div>
+                        </div>
+                    </div>
+                    </article>
+
+                    <article class="novashop-new-arrival-card">
+                    <div class="novashop-new-arrival-image-wrap">
+                        <img class="novashop-new-arrival-image" src="assets/images/products/featured-thumb-1.jpg" alt="ESSENT">
+                    </div>
+
+                    <div class="novashop-new-arrival-content">
+                        <h3 class="novashop-new-arrival-name">ESSENT</h3>
+
+                        <div class="novashop-new-arrival-pricing">
+                        <span class="novashop-new-arrival-discount">
+                            <span class="novashop-new-arrival-discount-off">OFF</span>
+                            <span class="novashop-new-arrival-discount-value">-25%</span>
+                        </span>
+
+                        <div class="novashop-new-arrival-prices">
+                            <span class="novashop-new-arrival-final-price">S/. 90.00</span>
+                            <span class="novashop-new-arrival-original-price">S/. 120.00</span>
+                        </div>
+                        </div>
+                    </div>
+                    </article>
+
+                    <article class="novashop-new-arrival-card">
+                    <div class="novashop-new-arrival-image-wrap">
+                        <img class="novashop-new-arrival-image" src="assets/images/products/mini4_1.jpg" alt="TENSONT detalle">
+                    </div>
+
+                    <div class="novashop-new-arrival-content">
+                        <h3 class="novashop-new-arrival-name">AUREL</h3>
+
+                        <div class="novashop-new-arrival-pricing">
+                        <span class="novashop-new-arrival-discount">
+                            <span class="novashop-new-arrival-discount-off">OFF</span>
+                            <span class="novashop-new-arrival-discount-value">-30%</span>
+                        </span>
+
+                        <div class="novashop-new-arrival-prices">
+                            <span class="novashop-new-arrival-final-price">S/. 84.00</span>
+                            <span class="novashop-new-arrival-original-price">S/. 120.00</span>
+                        </div>
+                        </div>
+                    </div>
+                    </article>
+                </div>
+                </div>
+
+                <button class="novashop-new-arrivals-arrow novashop-new-arrivals-arrow--right" aria-label="Siguiente" type="button"></button>
+            </div>
+
+            <div class="novashop-new-arrivals-dots" aria-label="Indicadores de novedades"></div>
+            </div>
+        </div>
+  </section>
+  <section class="novashop-recommended-section">
+        <div class="featured-section-inner">
+            <div class="novashop-recommended-block novashop-recommended-block--desktop has-slider">
+            <h2 class="novashop-recommended-label">RECOMENDADOS</h2>
+
+            <div class="novashop-recommended-slider has-slider is-five-layout">
+                <button class="novashop-recommended-arrow novashop-recommended-arrow--left" aria-label="Anterior" type="button"></button>
+
+                <div class="novashop-recommended-viewport">
+                <div class="novashop-recommended-track">
+                    <div class="novashop-recommended-slide">
+                    <div class="novashop-recommended-slide-grid">
+                        <article class="novashop-recommended-card">
+                        <div class="novashop-recommended-card__image-wrap">
+                            <img class="novashop-recommended-card__image" src="assets/images/products/featured-thumb-2.jpg" alt="SUBAR">
+                        </div>
+
+                        <div class="novashop-recommended-card__content">
+                            <h3 class="novashop-recommended-card__name">SUBAR</h3>
+
+                            <div class="novashop-recommended-card__detail">
+                            <img class="novashop-recommended-card__detail-image" src="assets/images/products/featured-thumb-3.jpg" alt="SUBAR detalle">
+                            </div>
+
+                            <div class="novashop-recommended-card__pricing">
+                            <span class="novashop-recommended-card__discount">
+                                <span class="novashop-recommended-card__discount-off">OFF</span>
+                                <span class="novashop-recommended-card__discount-value">-60%</span>
+                            </span>
+
+                            <div class="novashop-recommended-card__prices">
+                                <span class="novashop-recommended-card__final-price">S/. 80.00</span>
+                                <span class="novashop-recommended-card__original-price">S/. 200.00</span>
+                            </div>
+                            </div>
+                        </div>
+                        </article>
+
+                        <article class="novashop-recommended-card">
+                        <div class="novashop-recommended-card__image-wrap">
+                            <img class="novashop-recommended-card__image" src="assets/images/products/mini3_2-1.jpg" alt="TENSONT">
+                        </div>
+
+                        <div class="novashop-recommended-card__content">
+                            <h3 class="novashop-recommended-card__name">TENSONT</h3>
+
+                            <div class="novashop-recommended-card__detail">
+                            <img class="novashop-recommended-card__detail-image" src="assets/images/products/mini3_3-1.jpg" alt="TENSONT detalle">
+                            </div>
+
+                            <div class="novashop-recommended-card__pricing">
+                            <span class="novashop-recommended-card__discount">
+                                <span class="novashop-recommended-card__discount-off">OFF</span>
+                                <span class="novashop-recommended-card__discount-value">-40%</span>
+                            </span>
+
+                            <div class="novashop-recommended-card__prices">
+                                <span class="novashop-recommended-card__final-price">S/. 108.00</span>
+                                <span class="novashop-recommended-card__original-price">S/. 180.00</span>
+                            </div>
+                            </div>
+                        </div>
+                        </article>
+
+                        <article class="novashop-recommended-card">
+                        <div class="novashop-recommended-card__image-wrap">
+                            <img class="novashop-recommended-card__image" src="assets/images/products/mini2_4-1.jpg" alt="ESSENT">
+                        </div>
+
+                        <div class="novashop-recommended-card__content">
+                            <h3 class="novashop-recommended-card__name">ESSENT</h3>
+
+                            <div class="novashop-recommended-card__detail">
+                            <img class="novashop-recommended-card__detail-image" src="assets/images/products/mini2_2-1.jpg" alt="ESSENT detalle">
+                            </div>
+
+                            <div class="novashop-recommended-card__pricing">
+                            <span class="novashop-recommended-card__discount">
+                                <span class="novashop-recommended-card__discount-off">OFF</span>
+                                <span class="novashop-recommended-card__discount-value">-25%</span>
+                            </span>
+
+                            <div class="novashop-recommended-card__prices">
+                                <span class="novashop-recommended-card__final-price">S/. 90.00</span>
+                                <span class="novashop-recommended-card__original-price">S/. 120.00</span>
+                            </div>
+                            </div>
+                        </div>
+                        </article>
+
+                        <article class="novashop-recommended-card">
+                        <div class="novashop-recommended-card__image-wrap">
+                            <img class="novashop-recommended-card__image" src="assets/images/products/mini4_2.jpg" alt="AUREL">
+                        </div>
+
+                        <div class="novashop-recommended-card__content">
+                            <h3 class="novashop-recommended-card__name">AUREL</h3>
+
+                            <div class="novashop-recommended-card__detail">
+                            <img class="novashop-recommended-card__detail-image" src="assets/images/products/mini4_3.jpg" alt="AUREL detalle">
+                            </div>
+
+                            <div class="novashop-recommended-card__pricing">
+                            <span class="novashop-recommended-card__discount">
+                                <span class="novashop-recommended-card__discount-off">OFF</span>
+                                <span class="novashop-recommended-card__discount-value">-30%</span>
+                            </span>
+
+                            <div class="novashop-recommended-card__prices">
+                                <span class="novashop-recommended-card__final-price">S/. 84.00</span>
+                                <span class="novashop-recommended-card__original-price">S/. 120.00</span>
+                            </div>
+                            </div>
+                        </div>
+                        </article>
+
+                        <article class="novashop-recommended-card">
+                        <div class="novashop-recommended-card__image-wrap">
+                            <img class="novashop-recommended-card__image" src="assets/images/products/mini5_2.jpg" alt="ELARA">
+                        </div>
+
+                        <div class="novashop-recommended-card__content">
+                            <h3 class="novashop-recommended-card__name">ELARA</h3>
+
+                            <div class="novashop-recommended-card__detail">
+                            <img class="novashop-recommended-card__detail-image" src="assets/images/products/mini5_3.jpg" alt="ELARA detalle">
+                            </div>
+
+                            <div class="novashop-recommended-card__pricing">
+                            <span class="novashop-recommended-card__discount">
+                                <span class="novashop-recommended-card__discount-off">OFF</span>
+                                <span class="novashop-recommended-card__discount-value">-18%</span>
+                            </span>
+
+                            <div class="novashop-recommended-card__prices">
+                                <span class="novashop-recommended-card__final-price">S/. 98.00</span>
+                                <span class="novashop-recommended-card__original-price">S/. 119.00</span>
+                            </div>
+                            </div>
+                        </div>
+                        </article>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <button class="novashop-recommended-arrow novashop-recommended-arrow--right" aria-label="Siguiente" type="button"></button>
+            </div>
+            </div>
+        </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__container">
+    <div class="site-footer__brand">
+      <div class="site-footer__brand-inner">
+        <img
+          src="assets/images/logo-novashop.svg"
+          alt="NovaShop"
+          class="site-footer__logo"
+        >
+
+        <p class="site-footer__copyright">
+          © 2026 NovaShop. Todos los derechos reservados.
+        </p>
+
+        <div class="site-footer__socials">
+          <a href="#" aria-label="YouTube">
+            <img src="assets/images/icon-youtube.svg" alt="YouTube" class="site-footer__social-icon">
+          </a>
+          <a href="#" aria-label="X">
+            <img src="assets/images/icon-x.svg" alt="X" class="site-footer__social-icon">
+          </a>
+          <a href="#" aria-label="Facebook">
+            <img src="assets/images/icon-facebook.svg" alt="Facebook" class="site-footer__social-icon">
+          </a>
+          <a href="#" aria-label="Instagram">
+            <img src="assets/images/icon-instagram.svg" alt="Instagram" class="site-footer__social-icon">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__column">
+      <h4>Atención al cliente</h4>
+      <ul>
+        <li><a href="#">Cómo comprar</a></li>
+        <li><a href="#">Cambios y devoluciones</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h4>Información de la tienda</h4>
+      <ul>
+        <li>Av. Panamericana 567</li>
+        <li>Lunes a domingo, 12:00 pm – 10:00 pm</li>
+        <li>Pagos con Yape, Plin y tarjeta</li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const menuButton = document.querySelector('.site-header__menu-toggle');
+    const nav = document.querySelector('.site-header__nav');
+    const dropdown = document.querySelector('.site-header__dropdown');
+    const submenuButton = document.querySelector('.site-header__submenu-toggle');
+
+    if (!menuButton || !nav) {
+      return;
+    }
+
+    const mobileBreakpoint = window.matchMedia('(max-width: 980px)');
+
+    function closeSubmenu() {
+      if (!dropdown || !submenuButton) {
+        return;
+      }
+
+      dropdown.classList.remove('is-open');
+      submenuButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function closeMenu() {
+      nav.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Abrir menu');
+      document.body.classList.remove('site-header-menu-open');
+      closeSubmenu();
+    }
+
+    function openMenu() {
+      nav.classList.add('is-open');
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuButton.setAttribute('aria-label', 'Cerrar menu');
+      document.body.classList.add('site-header-menu-open');
+    }
+
+    function syncDesktopState() {
+      if (!mobileBreakpoint.matches) {
+        nav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menu');
+        document.body.classList.remove('site-header-menu-open');
+        closeSubmenu();
+      }
+    }
+
+    menuButton.addEventListener('click', function () {
+      if (nav.classList.contains('is-open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    if (submenuButton && dropdown) {
+      submenuButton.addEventListener('click', function () {
+        if (!mobileBreakpoint.matches) {
+          return;
+        }
+
+        const isOpen = dropdown.classList.toggle('is-open');
+        submenuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (mobileBreakpoint.matches) {
+          closeMenu();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', syncDesktopState);
+    syncDesktopState();
+  });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const carousels = document.querySelectorAll('.novashop-home-carousel.has-slider');
+
+  carousels.forEach(function (carousel) {
+    const track = carousel.querySelector('.novashop-home-carousel__track');
+    const cards = Array.from(carousel.querySelectorAll('.novashop-home-card'));
+    const prevButton = carousel.querySelector('.novashop-home-carousel__arrow--left');
+    const nextButton = carousel.querySelector('.novashop-home-carousel__arrow--right');
+    const dotsContainer = carousel.parentElement.querySelector('.novashop-home-carousel__dots');
+
+    if (!track || cards.length <= 1) {
+      return;
+    }
+
+    let currentIndex = 0;
+    let maxIndex = 0;
+    let dots = [];
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    function getVisibleCards() {
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        return parseInt(carousel.dataset.visibleMobile || '1', 10);
+      }
+
+      if (window.matchMedia('(max-width: 980px)').matches) {
+        return parseInt(carousel.dataset.visibleTablet || '2', 10);
+      }
+
+      return parseInt(carousel.dataset.visibleDesktop || '3', 10);
+    }
+
+    function updateDots() {
+      if (!dotsContainer) {
+        return;
+      }
+
+      dotsContainer.innerHTML = '';
+      dots = [];
+
+      if (maxIndex <= 0) {
+        return;
+      }
+
+      for (let i = 0; i <= maxIndex; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'novashop-home-carousel__dot';
+        dot.addEventListener('click', function () {
+          currentIndex = i;
+          updateSlider();
+        });
+        dotsContainer.appendChild(dot);
+        dots.push(dot);
+      }
+    }
+
+    function updateSlider() {
+      const gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap || '0');
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const offset = (cardWidth + gap) * currentIndex;
+
+      track.style.transform = 'translateX(-' + offset + 'px)';
+
+      dots.forEach(function (dot, index) {
+        dot.classList.toggle('novashop-home-carousel__dot--active', index === currentIndex);
+      });
+    }
+
+    function rebuild() {
+      const visibleCards = Math.min(getVisibleCards(), cards.length);
+      maxIndex = Math.max(cards.length - visibleCards, 0);
+
+      if (currentIndex > maxIndex) {
+        currentIndex = maxIndex;
+      }
+
+      updateDots();
+      updateSlider();
+    }
+
+    function handleSwipe(deltaX) {
+      if (Math.abs(deltaX) < 40 || maxIndex <= 0) {
+        return;
+      }
+
+      currentIndex = deltaX < 0
+        ? (currentIndex >= maxIndex ? 0 : currentIndex + 1)
+        : (currentIndex <= 0 ? maxIndex : currentIndex - 1);
+
+      updateSlider();
+    }
+
+    if (prevButton) {
+      prevButton.addEventListener('click', function () {
+        currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+        updateSlider();
+      });
+    }
+
+    if (nextButton) {
+      nextButton.addEventListener('click', function () {
+        currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+        updateSlider();
+      });
+    }
+
+    carousel.addEventListener('touchstart', function (event) {
+      if (!event.touches || event.touches.length !== 1) {
+        return;
+      }
+
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', function (event) {
+      if (!event.changedTouches || event.changedTouches.length !== 1) {
+        return;
+      }
+
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        handleSwipe(deltaX);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', rebuild);
+    rebuild();
+  });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const wrapper = document.querySelector('.novashop-featured-slider-wrapper.has-slider');
+  if (!wrapper) {
+    return;
+  }
+
+  const cards = Array.from(wrapper.querySelectorAll('.featured-slider-card'));
+  const prevButton = wrapper.querySelector('.featured-slider-arrow--left');
+  const nextButton = wrapper.querySelector('.featured-slider-arrow--right');
+  const dots = Array.from(document.querySelectorAll('.featured-slider-dot'));
+
+  if (cards.length <= 1) {
+    return;
+  }
+
+  let currentIndex = 0;
+
+  function updateSlider() {
+    cards.forEach(function (card, index) {
+      card.classList.toggle('is-active', index === currentIndex);
+    });
+
+    dots.forEach(function (dot, index) {
+      dot.classList.toggle('featured-slider-dot--active', index === currentIndex);
+    });
+  }
+
+  if (prevButton) {
+    prevButton.addEventListener('click', function () {
+      currentIndex = currentIndex <= 0 ? cards.length - 1 : currentIndex - 1;
+      updateSlider();
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener('click', function () {
+      currentIndex = currentIndex >= cards.length - 1 ? 0 : currentIndex + 1;
+      updateSlider();
+    });
+  }
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () {
+      currentIndex = index;
+      updateSlider();
+    });
+  });
+
+  updateSlider();
+});
+</script>
+
+</body>
+</html>

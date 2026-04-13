@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaShop</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__container">
+    <a href="index.html" class="site-header__brand">
+      <img
+        src="assets/images/logo-novashop.svg"
+        alt="NovaShop"
+        class="site-header__logo"
+      >
+    </a>
+
+    <button
+      class="site-header__menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-header-nav"
+      aria-label="Abrir menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-header__nav" id="site-header-nav">
+        <a href="index.html">Inicio</a>
+
+        <div class="site-header__dropdown">
+            <div class="site-header__dropdown-row">
+            <a
+                href="productos.html"
+                class="site-header__dropdown-trigger"
+                aria-haspopup="true"
+            >
+                Productos
+            </a>
+
+            <button
+                class="site-header__submenu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-header-products-menu"
+                aria-label="Mostrar subcategorias de productos"
+            ></button>
+            </div>
+
+            <div class="site-header__dropdown-menu" id="site-header-products-menu">
+            <a href="hombre.html">Hombre</a>
+            <a href="mujer.html">Mujer</a>
+            </div>
+        </div>
+
+        <a href="nosotros.html" class="is-active">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="novashop-about-page">
+  <section class="novashop-about-shell">
+  <div class="novashop-about-hero">
+    <div class="novashop-about-hero__grid">
+        <div class="novashop-about-hero__content">
+          <div class="novashop-about-hero__intro">
+            <p class="novashop-about-eyebrow">NOSOTROS</p>
+          </div>
+          <h1 class="novashop-about-hero__title">
+            UNA TIENDA PENSADA PARA VESTIR CON CALMA, ESTILO Y PERSONALIDAD.
+          </h1>
+
+          <p class="novashop-about-hero__text">
+            En NovaShop reunimos prendas seleccionadas para personas que buscan verse bien sin perder comodidad ni autenticidad. Nuestra propuesta mezcla una estética limpia, una experiencia visual cuidada y productos que se sienten actuales.
+          </p>
+
+          <div class="novashop-about-hero__actions">
+            <a href="hombre.html" class="novashop-about-button novashop-about-button--dark">
+              Ver colección hombre
+            </a>
+
+            <a href="mujer.html" class="novashop-about-button novashop-about-button--ghost">
+              Ver colección mujer
+            </a>
+          </div>
+        </div>
+
+        <aside class="novashop-about-hero__panel">
+          <div class="novashop-about-hero__panel-top">
+            <span class="novashop-about-hero__panel-kicker">Nuestra esencia</span>
+
+            <img
+              src="assets/images/logo-novashop.svg"
+              alt="NovaShop"
+              class="novashop-about-hero__logo"
+            >
+          </div>
+
+          <div class="novashop-about-hero__stat-grid">
+            <div class="novashop-about-stat novashop-about-stat--image">
+              <img
+                src="assets/images/nosotros-hero.jpg"
+                alt="Esencia NovaShop"
+                class="novashop-about-image"
+              >
+
+              <div class="novashop-about-stat__caption">
+                <strong class="novashop-about-stat__value">CURADURIA</strong>
+                <p class="novashop-about-stat__label">
+                  Prendas elegidas con enfoque visual y comercial.
+                </p>
+              </div>
+            </div>
+
+            <div class="novashop-about-stat novashop-about-stat--accent">
+              <strong class="novashop-about-stat__value">ESTILO</strong>
+              <p class="novashop-about-stat__label">
+                Elegancia sobria, versátil y fácil de combinar todos los días.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="novashop-about-story">
+        <div class="novashop-about-shell">
+            <div class="novashop-about-story__grid">
+            <div class="novashop-about-story__copy">
+                <p class="novashop-about-section-label">QUIENES SOMOS</p>
+
+                <h2 class="novashop-about-section-title">
+                MAS QUE VENDER ROPA, QUEREMOS CONSTRUIR UNA EXPERIENCIA DE MARCA COHERENTE.
+                </h2>
+
+                <p class="novashop-about-story__text">
+                NovaShop nace con la idea de ofrecer una vitrina digital clara, atractiva y fácil de recorrer. Por eso cuidamos tanto la selección de productos como la forma en que se presentan: imágenes limpias, composiciones elegantes y una navegación simple que ayuda a descubrir cada prenda.
+                </p>
+
+                <p class="novashop-about-story__text">
+                Nos inspira una moda versátil, contemporánea y bien resuelta. Queremos que cada visita a la tienda se sienta ligera, ordenada y visualmente fuerte, igual que el estilo que buscamos proyectar.
+                </p>
+            </div>
+
+            <div class="novashop-about-story__visual">
+                <div class="novashop-about-composition">
+                <article class="novashop-about-composition__card novashop-about-composition__card--large novashop-about-composition__card--image">
+                    <img
+                    src="assets/images/nosotros-story-main.jpg"
+                    alt="Estética editorial NovaShop"
+                    class="novashop-about-image"
+                    >
+                    <span class="novashop-about-composition__label">Identidad visual</span>
+                    <strong>ESTETICA EDITORIAL</strong>
+                    <p>Bloques limpios, contrastes definidos y una presencia de marca reconocible.</p>
+                </article>
+
+                <article class="novashop-about-composition__card novashop-about-composition__card--small novashop-about-composition__card--image">
+                    <img
+                    src="assets/images/nosotros-story-detail-1.jpg"
+                    alt="Selección cuidada"
+                    class="novashop-about-image"
+                    >
+                    <span class="novashop-about-composition__number">01</span>
+                    <p>Selección cuidada</p>
+                </article>
+
+                <article class="novashop-about-composition__card novashop-about-composition__card--small novashop-about-composition__card--image novashop-about-composition__card--light">
+                    <img
+                    src="assets/images/nosotros-story-detail-2.jpg"
+                    alt="Presentación consistente"
+                    class="novashop-about-image"
+                    >
+                    <span class="novashop-about-composition__number">02</span>
+                    <p>Presentación consistente</p>
+                </article>
+                </div>
+            </div>
+            </div>
+        </div>
+  </section>
+
+  <section class="novashop-about-values">
+        <div class="novashop-about-shell">
+            <div class="novashop-about-values__header">
+            <div>
+                <p class="novashop-about-section-label">LO QUE NOS DEFINE</p>
+                <h2 class="novashop-about-section-title">
+                UNA PROPUESTA SIMPLE, ELEGANTE Y ENFOCADA.
+                </h2>
+            </div>
+
+            <p class="novashop-about-values__intro">
+                La tienda está pensada para crecer con una dirección visual clara, sin saturar la experiencia ni perder orden.
+            </p>
+            </div>
+
+            <div class="novashop-about-values__grid">
+            <article class="novashop-about-value-card">
+                <span class="novashop-about-value-card__index">01</span>
+                <h3>CLARIDAD</h3>
+                <p>
+                Diseñamos cada bloque para que el contenido se entienda rápido y luzca limpio en desktop y móvil.
+                </p>
+            </article>
+
+            <article class="novashop-about-value-card">
+                <span class="novashop-about-value-card__index">02</span>
+                <h3>SELECCION</h3>
+                <p>
+                Preferimos una oferta visualmente coherente antes que una vitrina recargada sin dirección.
+                </p>
+            </article>
+
+            <article class="novashop-about-value-card">
+                <span class="novashop-about-value-card__index">03</span>
+                <h3>CONFIANZA</h3>
+                <p>
+                La marca busca transmitir seguridad desde la navegación hasta la forma de presentar cada producto.
+                </p>
+            </article>
+            </div>
+        </div>
+  </section>
+
+  <section class="novashop-about-cta">
+        <div class="novashop-about-shell">
+            <div class="novashop-about-cta__inner">
+            <div class="novashop-about-cta__copy">
+                <p class="novashop-about-section-label">EXPLORA NOVASHOP</p>
+
+                <h2 class="novashop-about-section-title">
+                EXPLORA LAS COLECCIONES ACTIVAS.
+                </h2>
+
+                <p class="novashop-about-cta__text">
+                Descubre las líneas de Hombre y Mujer con la misma identidad visual de la marca.
+                </p>
+            </div>
+
+            <div class="novashop-about-cta__visual">
+                <img
+                src="assets/images/collections-preview.jpg"
+                alt="Colecciones activas NovaShop"
+                class="novashop-about-cta__image"
+                >
+
+                <div class="novashop-about-cta__actions">
+                <a href="hombre.html" class="novashop-about-button novashop-about-button--dark">
+                    Hombre
+                </a>
+
+                <a href="mujer.html" class="novashop-about-button novashop-about-button--light">
+                    Mujer
+                </a>
+                </div>
+            </div>
+            </div>
+        </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__container">
+    <div class="site-footer__brand">
+      <div class="site-footer__brand-inner">
+        <img
+          src="assets/images/logo-novashop.svg"
+          alt="NovaShop"
+          class="site-footer__logo"
+        >
+
+        <p class="site-footer__copyright">
+          © 2026 NovaShop. Todos los derechos reservados.
+        </p>
+
+        <div class="site-footer__socials">
+          <a href="#" aria-label="YouTube">
+            <img src="assets/images/icon-youtube.svg" alt="YouTube" class="site-footer__social-icon">
+          </a>
+          <a href="#" aria-label="X">
+            <img src="assets/images/icon-x.svg" alt="X" class="site-footer__social-icon">
+          </a>
+          <a href="#" aria-label="Facebook">
+            <img src="assets/images/icon-facebook.svg" alt="Facebook" class="site-footer__social-icon">
+          </a>
+          <a href="#" aria-label="Instagram">
+            <img src="assets/images/icon-instagram.svg" alt="Instagram" class="site-footer__social-icon">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__column">
+      <h4>Atención al cliente</h4>
+      <ul>
+        <li><a href="#">Cómo comprar</a></li>
+        <li><a href="#">Cambios y devoluciones</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h4>Información de la tienda</h4>
+      <ul>
+        <li>Av. Panamericana 567</li>
+        <li>Lunes a domingo, 12:00 pm – 10:00 pm</li>
+        <li>Pagos con Yape, Plin y tarjeta</li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const menuButton = document.querySelector('.site-header__menu-toggle');
+    const nav = document.querySelector('.site-header__nav');
+    const dropdown = document.querySelector('.site-header__dropdown');
+    const submenuButton = document.querySelector('.site-header__submenu-toggle');
+
+    if (!menuButton || !nav) {
+      return;
+    }
+
+    const mobileBreakpoint = window.matchMedia('(max-width: 980px)');
+
+    function closeSubmenu() {
+      if (!dropdown || !submenuButton) {
+        return;
+      }
+
+      dropdown.classList.remove('is-open');
+      submenuButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function closeMenu() {
+      nav.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Abrir menu');
+      document.body.classList.remove('site-header-menu-open');
+      closeSubmenu();
+    }
+
+    function openMenu() {
+      nav.classList.add('is-open');
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuButton.setAttribute('aria-label', 'Cerrar menu');
+      document.body.classList.add('site-header-menu-open');
+    }
+
+    function syncDesktopState() {
+      if (!mobileBreakpoint.matches) {
+        nav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menu');
+        document.body.classList.remove('site-header-menu-open');
+        closeSubmenu();
+      }
+    }
+
+    menuButton.addEventListener('click', function () {
+      if (nav.classList.contains('is-open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    if (submenuButton && dropdown) {
+      submenuButton.addEventListener('click', function () {
+        if (!mobileBreakpoint.matches) {
+          return;
+        }
+
+        const isOpen = dropdown.classList.toggle('is-open');
+        submenuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (mobileBreakpoint.matches) {
+          closeMenu();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', syncDesktopState);
+    syncDesktopState();
+  });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const carousels = document.querySelectorAll('.novashop-home-carousel.has-slider');
+
+  carousels.forEach(function (carousel) {
+    const track = carousel.querySelector('.novashop-home-carousel__track');
+    const cards = Array.from(carousel.querySelectorAll('.novashop-home-card'));
+    const prevButton = carousel.querySelector('.novashop-home-carousel__arrow--left');
+    const nextButton = carousel.querySelector('.novashop-home-carousel__arrow--right');
+    const dotsContainer = carousel.parentElement.querySelector('.novashop-home-carousel__dots');
+
+    if (!track || cards.length <= 1) {
+      return;
+    }
+
+    let currentIndex = 0;
+    let maxIndex = 0;
+    let dots = [];
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    function getVisibleCards() {
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        return parseInt(carousel.dataset.visibleMobile || '1', 10);
+      }
+
+      if (window.matchMedia('(max-width: 980px)').matches) {
+        return parseInt(carousel.dataset.visibleTablet || '2', 10);
+      }
+
+      return parseInt(carousel.dataset.visibleDesktop || '3', 10);
+    }
+
+    function updateDots() {
+      if (!dotsContainer) {
+        return;
+      }
+
+      dotsContainer.innerHTML = '';
+      dots = [];
+
+      if (maxIndex <= 0) {
+        return;
+      }
+
+      for (let i = 0; i <= maxIndex; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'novashop-home-carousel__dot';
+        dot.addEventListener('click', function () {
+          currentIndex = i;
+          updateSlider();
+        });
+        dotsContainer.appendChild(dot);
+        dots.push(dot);
+      }
+    }
+
+    function updateSlider() {
+      const gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap || '0');
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const offset = (cardWidth + gap) * currentIndex;
+
+      track.style.transform = 'translateX(-' + offset + 'px)';
+
+      dots.forEach(function (dot, index) {
+        dot.classList.toggle('novashop-home-carousel__dot--active', index === currentIndex);
+      });
+    }
+
+    function rebuild() {
+      const visibleCards = Math.min(getVisibleCards(), cards.length);
+      maxIndex = Math.max(cards.length - visibleCards, 0);
+
+      if (currentIndex > maxIndex) {
+        currentIndex = maxIndex;
+      }
+
+      updateDots();
+      updateSlider();
+    }
+
+    function handleSwipe(deltaX) {
+      if (Math.abs(deltaX) < 40 || maxIndex <= 0) {
+        return;
+      }
+
+      currentIndex = deltaX < 0
+        ? (currentIndex >= maxIndex ? 0 : currentIndex + 1)
+        : (currentIndex <= 0 ? maxIndex : currentIndex - 1);
+
+      updateSlider();
+    }
+
+    if (prevButton) {
+      prevButton.addEventListener('click', function () {
+        currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+        updateSlider();
+      });
+    }
+
+    if (nextButton) {
+      nextButton.addEventListener('click', function () {
+        currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+        updateSlider();
+      });
+    }
+
+    carousel.addEventListener('touchstart', function (event) {
+      if (!event.touches || event.touches.length !== 1) {
+        return;
+      }
+
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', function (event) {
+      if (!event.changedTouches || event.changedTouches.length !== 1) {
+        return;
+      }
+
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        handleSwipe(deltaX);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', rebuild);
+    rebuild();
+  });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const wrapper = document.querySelector('.novashop-featured-slider-wrapper.has-slider');
+  if (!wrapper) {
+    return;
+  }
+
+  const cards = Array.from(wrapper.querySelectorAll('.featured-slider-card'));
+  const prevButton = wrapper.querySelector('.featured-slider-arrow--left');
+  const nextButton = wrapper.querySelector('.featured-slider-arrow--right');
+  const dots = Array.from(document.querySelectorAll('.featured-slider-dot'));
+
+  if (cards.length <= 1) {
+    return;
+  }
+
+  let currentIndex = 0;
+
+  function updateSlider() {
+    cards.forEach(function (card, index) {
+      card.classList.toggle('is-active', index === currentIndex);
+    });
+
+    dots.forEach(function (dot, index) {
+      dot.classList.toggle('featured-slider-dot--active', index === currentIndex);
+    });
+  }
+
+  if (prevButton) {
+    prevButton.addEventListener('click', function () {
+      currentIndex = currentIndex <= 0 ? cards.length - 1 : currentIndex - 1;
+      updateSlider();
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener('click', function () {
+      currentIndex = currentIndex >= cards.length - 1 ? 0 : currentIndex + 1;
+      updateSlider();
+    });
+  }
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () {
+      currentIndex = index;
+      updateSlider();
+    });
+  });
+
+  updateSlider();
+});
+</script>
+
+</body>
+</html>
